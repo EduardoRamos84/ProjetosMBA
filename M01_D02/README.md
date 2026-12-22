@@ -3,6 +3,8 @@
 **Eduardo Andrade Ramos · Instituto Infnet · M01.D02 · 26E4_3**  
 Arquiteturas Multiagentes com LangGraph
 
+**[Assistir à demonstração do Agente Previdenciário no YouTube](https://youtu.be/jjs95pLkVfY)**
+
 O projeto atende consultas sobre regimes próprios de previdência social (RPPS). O Supervisor pode encaminhar uma pergunta à equipe cadastral ou normativa, conferir a origem da informação e submeter a resposta a revisão. O cadastro mostra o que foi declarado pelo ente em um período. A análise de vigência exige evidência documental.
 
 [Começar pelo relatório técnico](documentacao/eduardo_ramos_ai-agents_langgraph-multiagent.pdf) · [Guia rápido](LEIA_ME.txt) · [Pasta no Drive](https://drive.google.com/drive/folders/1XiFLrWYm-tsDRQxOQbYK6pK0B84RquUE) · [Repositório](https://github.com/EduardoRamos84/ProjetosMBA/tree/main/M01_D02)
