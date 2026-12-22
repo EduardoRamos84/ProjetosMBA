@@ -477,6 +477,19 @@ def conferir_resposta_21(state):
         recusa = candidata.response_metadata.get("referencia_recusada")
         if recusa:
             a["referencia_recusada_40"] = recusa
+        if candidata.response_metadata.get("conferencia_crp_40"):
+            a["crp_40"] = "Certificado e datas da consulta conferidos"
+        if candidata.response_metadata.get("historicos_conferidos_30"):
+            a["historicos_40"] = candidata.response_metadata.get("itens_respondidos", [])
+        if candidata.response_metadata.get("escopo_rubricas_40"):
+            a["escopo_rubricas_40"] = candidata.response_metadata["escopo_rubricas_40"]
+        if not recusa and not any(candidata.response_metadata.get(k) for k in
+                ("retida_28","bloqueado_95","contingencia_38","retomada_validada_95")):
+            from v140.conferencia_conversa import vincular_ressalvas
+            vinculada = vincular_ressalvas(state, candidata, passagens_citaveis_19)
+            if vinculada:
+                candidata = vinculada
+                a["ressalva_cadastral_40"] = True
         candidata = recuperar(state, candidata) or candidata
         if candidata.response_metadata.get("custeio_40"):
             a["custeio_40"] = {

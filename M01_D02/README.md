@@ -27,6 +27,8 @@ Para conferir os resultados sem credenciais, baixe o [registro de avaliação e 
 
 O [guia do Streamlit](02_Agente_v140/codigo/LEIA_ME_STREAMLIT.txt) explica como iniciar no computador. Para comparar com a 40J do Colab, use **Agente v140 · APIs**. A consulta local cobre dados cadastrais. O laboratório utiliza simulações. Cada ambiente mantém as próprias conversas.
 
+A [revisão após as conversas R5 e R6](02_Agente_v140/codigo/v140/logs/P110_revisao_R5_R6.md) registra as mudanças no CRP, nos históricos e nas consultas de normas e contribuições. Ela identifica quais decisões foram simuladas e quais perguntas precisam de nova conferência com os serviços reais.
+
 O [registro de verificação](02_Agente_v140/codigo/v140/logs/P110_entrega_v140.md) descreve a preservação dos notebooks e das versões anteriores. Dos 300 itens do [manifesto da v140](02_Agente_v140/codigo/evidencias/v140.sha256), 289 continuam em uso sem mudanças e os 11 originais restantes estão preservados em três arquivos de evidências.
 
 O ZIP de entrega contém os componentes necessários para abrir o projeto. No GitHub e no Drive, a pasta 04 guarda o Streamlit R4 original para consulta histórica. A pasta 05 reúne a entrega final. Para a execução atual, use a pasta 02.

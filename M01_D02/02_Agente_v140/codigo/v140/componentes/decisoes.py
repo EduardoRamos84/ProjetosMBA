@@ -149,7 +149,8 @@ def preparar_consulta_48(state, config):
             novo = extrato(state) if pedido else solicitar(state)
             if pedido and novo is None:
                 from v140.historico_conversa import extrato_historico
-                novo=extrato_historico(state,pedido,consolidar_historicos_30)
+                from v140.conferencia_conversa import crp_atual
+                novo=crp_atual(state) or extrato_historico(state,pedido,consolidar_historicos_30)
                 from v140.autonomia_35 import vigentes
                 from v140.provas_138 import regime_literal
                 itens=vigentes(state)

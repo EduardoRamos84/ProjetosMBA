@@ -74,6 +74,37 @@ def ampliar(item, m):
         limitacoes=["Os atos são referências cadastrais. A vigência jurídica exige leitura das normas."]))
 
 
+def ler_historico_extenso(item, m):
+    """Validar o histórico extenso da API sem misturar períodos nem modificar a leitura."""
+    from .conferencia_conversa import fonte_do_ente, impedimento
+    a, b = meta(m), item["args"]
+    e = a.get("ente")
+    if (not local_valido(e) or impedimento(a) or a.get("ferramenta") != API or m.name != API
+            or m.status != "success" or item["name"] != API or not item.get("id") or item["id"] != m.tool_call_id
+            or b.get("tipo_consulta") != "regime" or a.get("tipo_consulta") != "regime"
+            or b.get("exercicio") or b.get("data_referencia") or (b.get("uf") and e["uf"] != b["uf"])
+            or limpo(b.get("ente")) != limpo(e["municipio"])):
+        return
+    obj = ler_resposta(m.text)
+    if (not fonte_do_ente(obj,m,e,"RPPS_REGIME_PREVIDENCIARIO")
+            or obj.assunto != "Histórico do regime previdenciário"
+            or any(re.search(r"diverg|conflit|incomplet|pendente|truncad",limpo(l)) for l in obj.limitacoes)):
+        return
+    cab, _, resto = obj.resposta.partition("\n")
+    detalhe, sep, final = resto.partition("\nFonte consultada:")
+    serie = periodos(detalhe)
+    if (not serie or not sep or "RPPS_REGIME_PREVIDENCIARIO" not in final or "•" in final
+            or "Períodos cadastrados:" in final
+            or set(re.findall(r"\b(?:RPPS|RGPS)\b",obj.regime)) != {s[2] for s in serie}):
+        return
+    try:
+        for data in re.findall(r"(?m)^  • .+ \((\d{2}/\d{2}/\d{4})\) — ",detalhe):
+            datetime.strptime(data,"%d/%m/%Y")
+    except ValueError:
+        return
+    return obj.model_copy(update={"resposta":cab+"\n"+ordenar_historico(detalhe)+sep+final})
+
+
 def conferir(item, atual):
     """Recusa retorno repetido ou atribuído a outra chamada e mantém a leitura completa legada."""
     leituras = [m for m in atual if isinstance(m, ToolMessage) and m.tool_call_id == item["id"]]
@@ -90,6 +121,13 @@ def conferir(item, atual):
         return completo if completo and completo == ler_resposta(m.text) else None
     if a.get("historico_regime") and "Períodos cadastrados:" not in m.text:
         return ampliar(item, m)
+    if a.get("tipo_consulta")=="regime" and "Períodos cadastrados:" in m.text:
+        # O retorno de contingência usa a mesma ferramenta, com prova no recorte do CSV.
+        if a.get("recurso_csv_95") == "historico":
+            from .bases_cadastrais import conferir_recorte
+            obj = ler_resposta(m.text)
+            return obj if conferir_recorte(m, "historico", obj) else None
+        return ler_historico_extenso(item,m)
     return ler_resposta(m.text)
 
 
@@ -123,5 +161,6 @@ def extrato_historico(state, chamada, consolidar):
     ids = [c["id"] for c in chamada.tool_calls]
     if (not resumo.response_metadata.get("itens_pendentes") and len(set(ids)) == len(ids)
             and len(resumo.response_metadata.get("itens_respondidos", [])) == len(ids)
-            and all(meta(m).get("resumo_original_40") for m in lidas)):
+            and all(meta(m).get("resumo_original_40") or ler_historico_extenso(c,m)
+                    for c,m in zip(chamada.tool_calls,lidas))):
         return resumo.model_copy(update={"response_metadata": {**resumo.response_metadata, "extrato_131": ids}})

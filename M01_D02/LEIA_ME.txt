@@ -242,6 +242,36 @@ O 11º original, componentes/cooperacao.py, está preservado com as rotinas
 de preparação e verificação anteriores em evidencias/originais_portabilidade.zip.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
+REVISÃO DAS CONVERSAS R5 E R6
+
+Os dois principais usam as mesmas verificações na 40J. O CRP distingue
+as datas de consulta, emissão e validade das datas de atualização da API
+e dos dados. As ressalvas de cadastro só indicam a fonte quando a leitura
+do próprio pedido permite conferir a referência. O histórico conserva os
+atos de cada período, inclusive quando a resposta passa por nova revisão.
+
+Para a segregação, uma pergunta de identificação pode retornar apenas o
+trecho pertinente. O pedido de transcrição integral mantém o fluxo de
+leitura completa. A continuação sobre servidores separa os grupos por
+plano. A busca normativa distingue taxa, patronal normal e contribuição
+dos servidores. A vigência e as lacunas continuam sujeitas à conferência.
+
+Na pasta codigo, o comando abaixo repete os casos simulados sem chaves.
+python -B validar_suite.py memoria_ente custeio_conversa revisao_conversas conferencia_conversa
+
+O manifesto atual é evidencias/entrega_v140.sha256. O registro
+v140/logs/P110_revisao_R5_R6.md separa a execução original, os ensaios
+locais e as verificações que ainda exigem uma nova execução conectada.
+
+Para comparar no Colab, encerre o servidor anterior em 40L, reinicie a
+sessão e execute a inicialização comum. Use nomes novos em 40J. Quem fez as
+rodadas anteriores pode usar v140_R7 para repetir a R5 e v140_R8 para
+repetir a R6. Consultas reais podem gerar cobrança. Na 40.6B de
+qualquer auxiliar, informe as conversas separadas por vírgula. Ela mostra
+o que foi gravado na execução original. Os novos indicadores só aparecem
+nos turnos que passarem pelas novas verificações. Os registros antigos
+continuam disponíveis, sem necessidade de executar as perguntas novamente.
+
 Os guias em PDF preservam referências históricas. Para esta distribuição,
 use os caminhos indicados neste LEIA_ME e a versão v140.
 

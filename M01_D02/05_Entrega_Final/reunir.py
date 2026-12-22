@@ -7,14 +7,14 @@ import shutil
 
 PASTA = Path(__file__).resolve().parent
 NOME = "ProjetosMBA_M01_D02_Final.zip"
-SHA = "1cebe3e5652b3d6311f12a22be884d269f6cc1714a6fd749ced10a4254028720"
+SHA = "47274f7ad7a14d30dafb7344e2eb796a4f3c78f3aa001a26d148f01264c78566"
 
 
 def conferir(arquivo):
-    if arquivo.stat().st_size != 19129089 or sha256(arquivo.read_bytes()).hexdigest() != SHA:
+    if arquivo.stat().st_size != 19145303 or sha256(arquivo.read_bytes()).hexdigest() != SHA:
         raise ValueError("Confira se todas as partes são desta mesma entrega.")
     with ZipFile(arquivo) as z:
-        if len(z.namelist()) != 468 or z.testzip() is not None:
+        if len(z.namelist()) != 471 or z.testzip() is not None:
             raise ValueError("O ZIP está incompleto.")
 
 

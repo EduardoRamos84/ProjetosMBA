@@ -154,6 +154,15 @@ def escopo(state):
     if ("financeiro" in resto) != ("previdenciario" in resto):
         return
     grupo = _grupo(resto)
+    # Na continuação sem subgrupo, detalhar os três grupos civis. A ferramenta
+    # usa "Todas", mas o quadro de resposta não deve repetir a parte patronal.
+    if (grupo is None and anterior.get("recurso") in _RECURSOS
+            and re.fullmatch(r"e (?:as? )?(?:aliquotas? |contribuic(?:ao|oes) )?dos servidores",resto.strip())
+            and limpo(i.get("filter_group")) in ("servidores","servidores civis")
+            and "servidores" in limpo(i.get("filter_topic"))
+            and _grupo(limpo(i.get("filter_topic"))) is None
+            and not re.search(r"militar|suplementar|vigencia|legislacao|dipr|taxa|historica",limpo(i.get("filter_topic")))):
+        return Recorte(nome,uf,cnpj,int(ano),"Todas")
     if grupo not in _GRUPOS or (grupo != "Ente" and not re.search(r"contribui|aliquota|percentual", resto)
                      and anterior.get("recurso") not in _RECURSOS):
         return
@@ -200,11 +209,16 @@ def _quadro(texto, grupo):
              "Ente Federativo": "Componente — Ente Federativo",
              "Taxa de Administração": "Componente — Taxa de Administração"}
     blocos = re.split(r"(?m)^Plano ([^\n]+)$", texto)
+    if grupo=="Todas" and len(blocos)==3 and blocos[1]=="Previdenciário e Financeiro":
+        blocos=[blocos[0],"Previdenciário",blocos[2],"Financeiro",blocos[2]]
     if len(blocos) != 5 or set(blocos[1::2]) != {"Financeiro", "Previdenciário"}:
         return
     planos = {}
     for plano, bloco in zip(blocos[1::2], blocos[2::2]):
         campos = planos[plano] = {}
+        if grupo=="Todas":
+            bloco = re.sub(r"(?m)^[ \t]*Aposentados e Pensionistas: (\d+(?:[,.]\d+)?%)$",
+                           r"Aposentados: \1\nPensionistas: \1", bloco)
         for campo in COMPONENTES[grupo]:
             nome = nomes.get(campo, campo)
             linhas = [s.strip() for s in bloco.splitlines() if s.strip().startswith(nome + ":")]
@@ -217,8 +231,8 @@ def _quadro(texto, grupo):
             if not 0 <= valor <= 100:
                 return
             campos[campo] = {valor}
-        if grupo == "Ente":
-            total, parcela, taxa = (next(iter(campos[k])) for k in COMPONENTES[grupo])
+        if grupo in ("Ente","Todas"):
+            total, parcela, taxa = (next(iter(campos[k])) for k in COMPONENTES["Ente"])
             if total != parcela + taxa:
                 return
     return planos
@@ -309,6 +323,9 @@ def extrato(state):
     if any(d[0] != planos or d[3] != ente for d in dados[1:]):
         return
     linhas = [f"{ente['municipio']}/{rec.uf} · DRAA {rec.ano} · Contribuição civil declarada"]
+    if rec.grupo=="Todas":
+        planos = {p:{k:d[k] for k in ("Segurados Ativos","Aposentados","Pensionistas")}
+                  for p,d in planos.items()}
     linhas.extend(apresentar_planos(planos, rec.grupo))
     limites = ["Vigência jurídica das alíquotas não verificada."]
     if any(d[2] != envio for d in dados[1:]):
