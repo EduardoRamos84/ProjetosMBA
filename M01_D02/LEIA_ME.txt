@@ -27,7 +27,8 @@ Dentro dela, mantenha as pastas principal, auxiliar e codigo lado a lado.
 Os dois notebooks se chamam M01_D02_Agente_Previdenciario_Final.ipynb.
 Abra o arquivo pela pasta indicada, usando "Abrir com" e "Google Colab".
 Use uma sessão separada para cada notebook e a mesma cópia do projeto.
-O diretório codigo/v140 contém a referência congelada usada na montagem.
+O diretório codigo/v140 contém a base da montagem com a revisão de memória.
+Os originais da versão congelada continuam disponíveis para conferência.
 
 Na barra lateral do Colab, abra Secrets (ícone de chave). Para os modelos
 padrão, configure OPENAI_API_KEY e permita o acesso em cada notebook.
@@ -70,6 +71,19 @@ Execute somente as células indicadas, na ordem abaixo.
      v140, o nome da conversa encerrada e um turno com extrato da base de
      cálculo do ente. Tente o turno 1 se usou o lote na ordem proposta.
 
+RETOMAR UMA CONVERSA NA 40J
+
+Ao atualizar uma cópia em uso, aguarde a fila terminar, encerre o servidor
+pela 40L e reinicie a sessão do Colab. Execute inicio19 e depois a 40J.
+Para continuar, mantenha MODALIDADE_40 em Persistente, o mesmo nome em
+NOME_CONVERSA_40 e REINICIAR_40 desmarcado. Um nome novo abre outra conversa.
+
+Depois de uma pergunta sobre o histórico, o agente pode retomar o último
+ente identificado sem ambiguidade nessa conversa. Ao pedir o CNPJ, o nome
+e a UF delimitam a nova consulta ao IBGE e ao SICONFI. Se faltarem dados
+para distinguir os entes, informe o nome e a UF. Se a fonte falhar, a
+consulta pode terminar com uma limitação. O histórico anterior é mantido.
+
 3. NOTEBOOK AUXILIAR | VALIDAÇÃO
 
 Abra o arquivo da pasta auxiliar em outra sessão. O auxiliar lê a conversa
@@ -110,6 +124,16 @@ python -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requisitos_locais.txt
 python -B demonstrar_sem_chaves.py
+
+Para verificar a retomada, use o mesmo ambiente virtual e execute
+python -B validar_suite.py memoria_ente
+
+Essa validação usa dados simulados e dispensa conversas pessoais. A
+conferência de integridade verifica os arquivos em uso contra o manifesto
+evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
+298 seguem em uso sem mudanças. Os originais de contexto_35.py e
+componentes/decisoes.py estão em evidencias/originais_memoria_v140.zip.
+O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
 Os guias em PDF preservam referências históricas. Para esta distribuição,
 use os caminhos indicados neste LEIA_ME e a versão v140.

@@ -83,6 +83,42 @@ def estudo_do_turno_48(historico, config):
     return proposta if proposta.tool_calls else concluir_rede_14(historico, proposta)
 
 
+def escopo_da_consulta_48(state):
+    """Repassa somente a identidade já conferida para o planejamento do pedido."""
+    from v140.contexto_35 import pergunta_independente
+    from v140.autonomia_35 import vigentes, local, restrito
+    from compartilhado.ferramentas.identificacao_municipio.identificar_municipio import ente_retomado
+
+    historico = state["messages"]
+    atual = turno(historico)
+    if pergunta_independente(state):
+        return atual
+    pergunta = atual[0]
+    ref = pergunta.additional_kwargs.get("referencia_116")
+    if not ref or ref.get("origem") != "conversa" or len(atual) != 1 or len(historico) < 3:
+        return historico
+    itens = vigentes(state)
+    if (len(itens) != 1 or not itens[0].get("is_follow_up") or restrito(pergunta, itens)
+            or ref != state["guarda_28"].get("contexto_116")):
+        return historico
+    ultima = historico[-2]
+    if not isinstance(ultima, AIMessage) or ultima.tool_calls:
+        return historico
+    meta = ultima.response_metadata
+    contexto = meta.get("contexto_v18") or {}
+    if ((meta.get(MEMORIA_26) or {}).get("ente") or contexto.get("locais")
+            or contexto.get("pendente") or contexto.get("opcoes_uf") or meta.get("opcoes_26")):
+        return historico
+    ente = ente_retomado(historico)
+    nome, uf = local(itens[0])
+    if not ente or normalizar_nome(nome) != normalizar_nome(ente["municipio"]) or uf != ente["uf"]:
+        return historico
+    # A camada 26 lê o último turno. A cópia é transitória e não retorna
+    # ao checkpoint. Não herdar tema, exercício, alíquotas ou fontes.
+    apoio = ultima.model_copy(update={"response_metadata": {**meta, MEMORIA_26: {"ente": ente}}})
+    return [*historico[:-2], apoio, pergunta]
+
+
 def preparar_consulta_48(state, config):
     historico = state["messages"]
     pergunta = turno(historico)[0]
@@ -120,8 +156,7 @@ def preparar_consulta_48(state, config):
             if novo is None:
                 novo=complemento(state,remissao(state,apoio_web(state)))
         if novo is None:
-            from v140.contexto_35 import pergunta_independente
-            escopo=turno(historico) if pergunta_independente(state) else historico
+            escopo = escopo_da_consulta_48(state)
             novo = AIMessage.model_validate(retomar) if retomar else estudo_do_turno_48(escopo, config)
             if not novo.tool_calls and not retomar:
                 novo=planejar(state,novo)
@@ -131,6 +166,14 @@ def preparar_consulta_48(state, config):
         if novo.tool_calls:
             from v140.contexto_35 import vincular_apoio
             novo=vincular_apoio(state,novo)
+            # Para consultar CNPJ, a memória só delimita a busca. A rota 18
+            # deve ler o cadastro devolvido agora, inclusive se vier sem dados.
+            meta = novo.response_metadata
+            ctx = meta.get(MARCA18) or {}
+            if (ctx.get("modo") == "cnpj" and ctx.get("identidade_final")
+                    and len(novo.tool_calls) == 1 and novo.tool_calls[0]["name"] == "identificar_municipio"):
+                novo = novo.model_copy(update={"response_metadata": {
+                    **meta, MARCA18: {**ctx, "identidade_final": False}}})
             if globals().get("BLOCO_ORIGEM") in (38,40):
                 from v140.estabilidade_130 import vetor
                 novo=vetor(state,novo)

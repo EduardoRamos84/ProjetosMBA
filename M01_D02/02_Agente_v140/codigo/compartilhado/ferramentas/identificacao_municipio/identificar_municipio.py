@@ -13,6 +13,76 @@ from .consulta_cnpj_ente_siconfi import consultar_cnpj_ente_siconfi
 from .consulta_id_ente_ibge import buscar_municipios, normalizar_nome
 
 
+def ente_retomado(mensagens: list[BaseMessage]) -> dict:
+    """Confere o alvo da triagem sem usar o texto de uma resposta como cadastro."""
+    perguntas = [i for i, m in enumerate(mensagens) if isinstance(m, HumanMessage)]
+    if len(perguntas) < 2:
+        return {}
+    fim = perguntas.pop()
+    atual = mensagens[fim].additional_kwargs
+    ref = atual.get("referencia_116") or {}
+    fila = atual.get("fila_26") or {}
+    conversa, numero = fila.get("conversa"), fila.get("turno")
+    cnpj = ref.get("cnpj")
+    if (not conversa or not isinstance(numero, int) or ref.get("origem") != "conversa"
+            or ref.get("multiplo") or not ref.get("ente") or not ref.get("uf")
+            or (cnpj and not re.fullmatch(r"[0-9]{14}", str(cnpj)))):
+        return {}
+    alvo = (normalizar_nome(ref["ente"]), ref["uf"], cnpj)
+    origem = ref.get("turno_origem")
+    for inicio in reversed(perguntas):
+        dados = mensagens[inicio].additional_kwargs
+        vinculo = dados.get("fila_26") or {}
+        if vinculo.get("conversa") != conversa or vinculo.get("turno") != numero - 1:
+            return {}
+        numero -= 1
+        anterior = dados.get("referencia_116") or {}
+        if anterior.get("multiplo") or (anterior.get("ente") and
+                (normalizar_nome(anterior["ente"]), anterior.get("uf")) != alvo[:2]):
+            return {}
+        # Consultas sobre o histórico podem ficar entre o pedido e a leitura.
+        # O texto de uma resposta nunca fornece o cadastro.
+        encontrado = {}
+        for m in mensagens[inicio + 1:fim]:
+            if not isinstance(m, ToolMessage) or m.name not in {
+                    "identificar_municipio", "consulta_api_cadprev", "consulta_csv_cadprev"}:
+                continue
+            a = m.artifact if isinstance(m.artifact, dict) else {}
+            e = a.get("ente")
+            if (m.status != "success" or a.get("retida_28") or a.get("opcoes")
+                    or not isinstance(e, dict) or a.get("sem_evidencia") or a.get("so_pista")):
+                return {}
+            numero_cnpj = re.sub(r"\D", "", str(e.get("cnpj") or ""))
+            if (normalizar_nome(e.get("municipio") or ""), e.get("uf"), numero_cnpj) != alvo:
+                return {}
+            encontrado = e
+        if numero == origem:
+            if encontrado:
+                local = {"municipio": encontrado["municipio"], "uf": encontrado["uf"]}
+                # Outras leituras usam os identificadores para limitar o escopo.
+                # A pergunta pelo próprio CNPJ exige um resultado novo.
+                if ref.get("tema") != "cnpj":
+                    local["cnpj"] = cnpj
+                    if "codigo_ibge" in encontrado:
+                        local["codigo_ibge"] = encontrado["codigo_ibge"]
+                return local
+            # Se ainda não houve cadastro, um único Nome/UF escrito pelo usuário
+            # pode delimitar uma nova busca de CNPJ. Nunca fornece a resposta.
+            if not cnpj and ref.get("tema") == "cnpj":
+                texto = normalizar_nome(dados.get("complemento_35") or mensagens[inicio].text)
+                literal = rf"(?<!\w){re.escape(alvo[0])}\s*/\s*{re.escape(alvo[1].lower())}\b"
+                if re.search(literal, texto) and len(re.findall(r"/\s*[a-z]{2}\b", texto)) == 1:
+                    return {"municipio": ref["ente"], "uf": ref["uf"]}
+            # Uma repetição após um esclarecimento pode apontar a outro turno de retomada.
+            if anterior.get("origem") != "conversa" or anterior.get("cnpj") != cnpj:
+                return {}
+            origem = anterior.get("turno_origem")
+        elif encontrado or anterior.get("ente") or anterior.get("candidato"):
+            return {}
+        fim = inicio
+    return {}
+
+
 def cadastro_da_sessao(mensagens: list[BaseMessage]) -> dict:
     for m in reversed(mensagens):
         if isinstance(m, ToolMessage) and m.name in {"identificar_municipio", "consulta_api_cadprev", "consulta_csv_cadprev"}:
@@ -72,11 +142,14 @@ def resolver_ente(municipio: str, uf: str, mensagens: list[BaseMessage]) -> tupl
     etapa = "IBGE"
     identificacao = ""
     try:
-        # Uma UF sugerida pelo modelo só restringe a consulta se constar na entrada.
+        # Uma sugestão do modelo não basta. A UF pode estar no pedido ou
+        # em uma identificação anterior conferida para o mesmo nome.
         if normalizar_nome(texto) == normalizar_nome(municipio) or not re.search(
             rf"(?<!\w){re.escape(uf)}(?!\w)", texto, re.IGNORECASE
         ):
-            uf = ""
+            salvo = ente_retomado(mensagens)
+            if not salvo or normalizar_nome(salvo["municipio"]) != normalizar_nome(municipio) or salvo["uf"] != uf:
+                uf = ""
         anteriores = opcoes_pendentes(mensagens[:indice]) if texto.upper() == uf else {}
         if anteriores.get("opcoes"):
             opcoes = anteriores["opcoes"]

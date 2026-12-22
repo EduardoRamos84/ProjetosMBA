@@ -4,3 +4,5 @@ httpx2==2.18.1
 pydantic==2.13.4
 msgpack==1.2.4
 typing-extensions==4.16.0
+# Tabelas de capacidades na validação das células isoladas.
+pandas

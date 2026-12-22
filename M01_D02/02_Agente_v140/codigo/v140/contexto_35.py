@@ -37,6 +37,9 @@ def anterior(mensagens,q):
         for l in ls:
             if l.name not in ("identificar_municipio","consulta_api_cadprev","consulta_csv_cadprev"):continue
             d=l.artifact
+            # Um homônimo em aberto interrompe a busca. Não voltar ao ente anterior.
+            if isinstance(d,dict) and d.get("opcoes") and not d.get("ente"):
+                return {"multiplo":True}
             if not isinstance(d,dict) or l.status!="success" or d.get("retida_28"):continue
             e=d.get("ente")
             if not isinstance(e,dict):continue
@@ -52,6 +55,8 @@ def anterior(mensagens,q):
             if local and ref.get("candidato") and normal(local["ente"])!=normal(ref["candidato"]):
                 return {"multiplo":True}
             return {"tema":inferir_tema(msg.text),**ref,**local,"turno":vinculo.get("turno")}
+        if ref.get("candidato") or ref.get("origem")=="novo_ente":
+            return {}
         complemento=msg.additional_kwargs.get("complemento_35","")
         if "/" in complemento:
             nome,uf=complemento.rsplit("/",1)
@@ -127,7 +132,8 @@ def conciliar(plano,q,mensagens):
     from .continuidade_124 import explicito
     expresso=explicito(nome,p)
     tema=tipo(i,original)
-    retoma=bool(i.get("is_follow_up") or re.search(r"\b(desse|deste|desse mesmo|dessa|mesmo municipio|novamente|de novo|outra vez)\b",p)
+    demonstrativo=re.search(r"\b(?:d?ess[ea]|d?est[ea]|mesm[oa]) (?:mesm[oa] )?(?:ente|municipio|cidade|estado)\b",p)
+    retoma=bool(i.get("is_follow_up") or demonstrativo or re.search(r"\b(desse|deste|dessa|novamente|de novo|outra vez)\b",p)
                 or tema=="crp" and not nome)
     if complemento and leitura and "/" in complemento and i["resource"]!="conceito_previdenciario":
         cidade,sigla=complemento.rsplit("/",1)
@@ -138,7 +144,11 @@ def conciliar(plano,q,mensagens):
     elif local and retoma and not expresso:
         if ref.get("multiplo"):return dict(plano,pendencia="ente"),{}
         if ref.get("ente"):
-            if (nome and normal(nome.split("/")[0])!=normal(ref["ente"])) or (uf and uf!=ref["uf"]):
+            from .autonomia_35 import local as local_proposto
+            cidade,sigla=local_proposto(i)
+            if (nome and normal(cidade)!=normal(ref["ente"])) or (sigla and sigla!=ref["uf"]):
+                return dict(plano,pendencia="ente"),{}
+            if i.get("filter_cnpj") and re.sub(r"\D","",i["filter_cnpj"])!=ref.get("cnpj"):
                 return dict(plano,pendencia="ente"),{}
             i.update(filter_entity=ref["ente"],filter_uf=ref["uf"],is_follow_up=True)
             origem="conversa"
@@ -147,7 +157,7 @@ def conciliar(plano,q,mensagens):
                 and ref.get("recurso")==i["resource"] and not ref.get("periodo") and not ref.get("fontes")
                 and re.fullmatch(r"(?:por favor,? )?(?:verifique|confira|consulte|pesquise|refaca) (?:de novo|novamente|outra vez)(?: em fonte oficial)?[.!? ]*",p)):
                 i["filter_topic"]={"regime":"regime previdenciário","historico":"histórico do regime","crp":"CRP"}[ref["tema"]]
-        elif not nome or re.search(r"\b(?:desse|deste|dessa|mesmo) (?:municipio|ente|cidade|estado)\b",p):
+        elif not nome or demonstrativo:
             return dict(plano,pendencia="ente"),{}
     elif local and expresso and not uf and normal(nome)==normal(ref.get("ente","")) and ref.get("uf"):
         i["filter_uf"]=ref["uf"]
@@ -155,7 +165,7 @@ def conciliar(plano,q,mensagens):
         i.update(filter_entity=None,filter_uf=None)
     if local and not i.get("filter_entity") and tema in ("regime","historico","crp") and not i.get("filter_cnpj"):
         return dict(plano,pendencia="ente"),{}
-    if (plano["pendencia"]=="ente" or plano["pendencia"]=="referencia" and local and tema in ("regime","historico","crp")) and origem in ("complemento","conversa"):
+    if (plano["pendencia"]=="ente" or plano["pendencia"]=="referencia" and local and tema in ("regime","historico","crp","cnpj")) and origem in ("complemento","conversa"):
         plano=dict(plano,pendencia="nenhuma")
     resumo=referencia(i,original,origem,ref) if plano["pendencia"]=="nenhuma" else {}
     return Plano35.model_validate(dict(plano,intents=[i])).model_dump(),resumo
