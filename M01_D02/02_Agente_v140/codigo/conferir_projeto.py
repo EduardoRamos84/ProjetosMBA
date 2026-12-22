@@ -12,6 +12,7 @@ ORIGINAIS = "evidencias/originais_memoria_v140.zip"
 REVISADOS = {
     "v140/contexto_35.py", "v140/componentes/decisoes.py",
     "v140/M01_D02_Agente_Previdenciario_v0_140.ipynb",
+    "v140/validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb",
 }
 ATIVOS = REVISADOS | {
     "compartilhado/ferramentas/identificacao_municipio/identificar_municipio.py",

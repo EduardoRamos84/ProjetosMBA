@@ -97,6 +97,12 @@ consulta pode terminar com uma limitação. O histórico anterior é mantido.
 Abra o arquivo da pasta auxiliar em outra sessão. O auxiliar lê a conversa
 salva pelo principal. Não é preciso enviar as perguntas novamente.
 
+Também é possível abrir diretamente o auxiliar interno em
+codigo/v140/validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb.
+Escolha um dos dois auxiliares. Ambos localizam a pasta codigo a partir
+de ProjetosMBA e leem os registros das duas opções de atendimento.
+Não mova os notebooks nem altere o diretório de trabalho.
+
   1. Execute a primeira célula de código, "Inicialização comum dos
      laboratórios de validação" (aux-inicio). Aguarde "Preparo comum
      disponível". Use a mesma pasta do Drive utilizada pelo principal.
@@ -139,9 +145,10 @@ python -B validar_suite.py memoria_ente
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
 evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
-297 seguem em uso sem mudanças. Os originais de contexto_35.py,
-componentes/decisoes.py e M01_D02_Agente_Previdenciario_v0_140.ipynb
-estão em evidencias/originais_memoria_v140.zip.
+296 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
+preserva os originais de contexto_35.py, componentes/decisoes.py,
+M01_D02_Agente_Previdenciario_v0_140.ipynb e
+validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
 Os guias em PDF preservam referências históricas. Para esta distribuição,
