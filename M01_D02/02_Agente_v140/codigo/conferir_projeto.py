@@ -9,7 +9,10 @@ from preparar_base import preparar, ROOT
 AGENTE = ROOT.parent
 EVIDENCIAS = ROOT / "evidencias"
 ORIGINAIS = "evidencias/originais_memoria_v140.zip"
-REVISADOS = {"v140/contexto_35.py", "v140/componentes/decisoes.py"}
+REVISADOS = {
+    "v140/contexto_35.py", "v140/componentes/decisoes.py",
+    "v140/M01_D02_Agente_Previdenciario_v0_140.ipynb",
+}
 ATIVOS = REVISADOS | {
     "compartilhado/ferramentas/identificacao_municipio/identificar_municipio.py",
     "v140/validacao/verificar_memoria_ente.py",
@@ -30,7 +33,7 @@ def conferir_memoria():
         nomes.add(nome)
     if nomes != ATIVOS:
         raise ValueError("Manifesto incompleto da revisão de memória.")
-    print("Revisão de memória ·", len(nomes), "arquivos da distribuição conferidos.")
+    print("Memória e abertura no Colab ·", len(nomes), "arquivos da distribuição conferidos.")
 
     manifesto = (EVIDENCIAS/"v140.sha256").read_text(encoding="utf-8").splitlines()
     vistos = set()

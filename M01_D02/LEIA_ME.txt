@@ -24,11 +24,19 @@ permissão de escrita. Se baixar o ZIP do GitHub, extraia-o primeiro.
 A estrutura esperada no Meu Drive é ProjetosMBA/M01_D02/02_Agente_v140.
 Dentro dela, mantenha as pastas principal, auxiliar e codigo lado a lado.
 
-Os dois notebooks se chamam M01_D02_Agente_Previdenciario_Final.ipynb.
+Os notebooks das pastas principal e auxiliar têm o mesmo nome,
+M01_D02_Agente_Previdenciario_Final.ipynb.
 Abra o arquivo pela pasta indicada, usando "Abrir com" e "Google Colab".
 Use uma sessão separada para cada notebook e a mesma cópia do projeto.
 O diretório codigo/v140 contém a base da montagem com a revisão de memória.
 Os originais da versão congelada continuam disponíveis para conferência.
+
+Para abrir o agente diretamente a partir da base, também é possível usar
+codigo/v140/M01_D02_Agente_Previdenciario_v0_140.ipynb. Esse notebook e o
+da pasta principal localizam a mesma pasta codigo, preparam os dados e
+usam as mesmas conversas. Escolha um dos dois para o atendimento. Siga
+os passos da seção 2 em uma sessão nova, sem trocar de pasta manualmente.
+Para a validação, use o notebook da pasta auxiliar conforme a seção 3.
 
 Na barra lateral do Colab, abra Secrets (ícone de chave). Para os modelos
 padrão, configure OPENAI_API_KEY e permita o acesso em cada notebook.
@@ -131,8 +139,9 @@ python -B validar_suite.py memoria_ente
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
 evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
-298 seguem em uso sem mudanças. Os originais de contexto_35.py e
-componentes/decisoes.py estão em evidencias/originais_memoria_v140.zip.
+297 seguem em uso sem mudanças. Os originais de contexto_35.py,
+componentes/decisoes.py e M01_D02_Agente_Previdenciario_v0_140.ipynb
+estão em evidencias/originais_memoria_v140.zip.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
 Os guias em PDF preservam referências históricas. Para esta distribuição,
