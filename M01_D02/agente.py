@@ -9,6 +9,7 @@ from uuid import uuid4
 # As sessões desta interface mantêm a telemetria local, inclusive no laboratório.
 os.environ.update(LANGSMITH_TRACING="false", LANGCHAIN_TRACING_V2="false")
 from configuracao import diagnosticar
+from ferramentas.memoria import resolver
 from preparar_base import preparar, ROOT
 from v140 import governanca as gov
 from ferramentas.bloco_40 import OBRIGATORIAS, OPCIONAIS, LABS, executar
@@ -27,6 +28,8 @@ class Conversa:
         self.nome = 'st_'+uuid4().hex
         self.memoria = {}
         self.historico = []
+        self.bloquear_heranca=False
+        self.contexto_pausa=None
         self.pausa = None
         self.temporario = tempfile.TemporaryDirectory(prefix="rpps_conversa_")
         self.dados = Path(self.temporario.name)
@@ -36,7 +39,7 @@ class Conversa:
     def limpar(self):
         self.temporario.cleanup()
 
-    def responder(self,pergunta,modo,*,autorizar=False,perfil='Técnico',operador='Eduardo Ramos',decisao=None,credenciais=None):
+    def responder(self,pergunta,modo,*,autorizar=False,perfil='Técnico',operador='Eduardo Ramos',decisao=None,credenciais=None,memoria_salva=None):
         if self.ocupado:
             raise RuntimeError("Aguarde o pedido que está em execução.")
         if self.pausa and not decisao:
@@ -50,10 +53,26 @@ class Conversa:
             inicio=perf_counter()
             numero=len(self.historico)+1
             limpo=gov.preparar_envio(pergunta,gov.mascarar)
+            if decisao and self.contexto_pausa:
+                contexto=self.contexto_pausa
+                if decisao.get('ente'):
+                    novo=resolver(str(decisao['ente']),{}, {})
+                    if novo.origem:
+                        contexto=novo
+            else:
+                salva={} if self.bloquear_heranca else (memoria_salva or {})
+                contexto=resolver(pergunta,self.memoria,salva)
             if modo=="local":
                 from ferramentas.cadastro import consultar
-                resultado=consultar(pergunta,self.memoria)
-                self.memoria=resultado.pop('memoria',{})
+                anterior=self.memoria if not contexto.bloquear_heranca else {}
+                resultado=consultar(contexto.consulta,anterior)
+                extraida=resultado.pop('memoria',{})
+                if extraida.get('alvo') and contexto.origem:
+                    contexto.memoria['temas']=extraida.get('temas',[])
+                    if not contexto.memoria.get('ano') and contexto.memoria['temas'] and any(
+                            x in ('taxa','segregacao','Ente','Ativos','Aposentados','Pensionistas','Todas')
+                            for x in contexto.memoria['temas']):
+                        contexto.memoria['ano']=extraida.get('ano')
             elif modo=="online":
                 extra={}
                 if decisao:
@@ -61,16 +80,26 @@ class Conversa:
                         raise ValueError("Não há uma autorização em aberto.")
                     extra=dict(pedido=self.pausa["pedido"],pausa_id=self.pausa['pausa']['id'],decisao=decisao)
                     limpo=self.pausa["pergunta"]
-                resultado=executar(self.dados,self.nome,numero,limpo,modo=modo,segredos=segredos() if credenciais is None else credenciais,
+                texto=gov.preparar_envio(contexto.consulta,gov.mascarar)
+                resultado=executar(self.dados,self.nome,numero,texto,modo=modo,segredos=segredos() if credenciais is None else credenciais,
                     autorizado=autorizar,perfil=perfil,operador=operador,**extra)
             else:
                 raise ValueError("Modo não reconhecido.")
             self.perfil=(modo,perfil,operador)
             resultado.update(pergunta=limpo,turno=numero,tempo=round(perf_counter()-inicio,2),modo=modo)
             if resultado.get('pausa'):
+                self.contexto_pausa=contexto
                 self.pausa=resultado
             else:
                 self.pausa=None
+                self.contexto_pausa=None
+                if contexto.bloquear_heranca:
+                    self.memoria={}
+                    self.bloquear_heranca=True
+                if contexto.origem and resultado.get("status") not in ("retida","erro","falha"):
+                    self.memoria=contexto.memoria
+                    self.bloquear_heranca=False
+                    resultado['contexto']=contexto.registro()
                 self.historico.append(resultado)
             return resultado
         finally:

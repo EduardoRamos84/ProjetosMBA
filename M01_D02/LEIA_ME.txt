@@ -26,6 +26,19 @@ PARA EXPERIMENTAR NO WINDOWS
    Qual o regime previdenciário de Piracicaba/SP?
    E a contribuição patronal em 2026?
    E a dos servidores ativos?
+
+   Abra Ver percurso e controles e confira o ente na consulta.
+   Clique em Salvar na memória de longo prazo e depois em Nova conversa.
+   Em Agente v140 · APIs, autorize novamente o uso dos serviços.
+   No primeiro turno da nova conversa, pergunte sem informar o município.
+
+   Qual é o CNPJ desse município?
+
+   Confira a indicação Memória de longo prazo. A referência fica no SQLite
+   da sua conta local e pode ser excluída em Apagar memória salva. Cada
+   resposta cadastral é obtida em nova consulta. Para trocar o ente, tente
+   a pergunta abaixo.
+
    Qual a taxa de administração do DF no DRAA de 2026?
 
 4. Em Laboratório, execute a aprovação e o veto. Os dois cenários usam o

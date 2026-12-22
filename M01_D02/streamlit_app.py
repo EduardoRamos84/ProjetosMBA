@@ -1,5 +1,6 @@
 """Interface de avaliação e operação do Agente Previdenciário."""
 import json
+import sqlite3
 from pathlib import Path
 import sys
 from html import escape
@@ -14,6 +15,7 @@ st.set_page_config(page_title="Agente Previdenciário · RPPS",page_icon="🏛�
                    layout="wide",initial_sidebar_state="expanded")
 from agente import Conversa, laboratorio, OBRIGATORIAS
 from configuracao import diagnosticar
+from ferramentas import memoria as mem
 from preparar_base import preparar
 from v140 import governanca as gov
 
@@ -160,6 +162,60 @@ def configurar():
     return cfg
 
 
+def salvar_referencia():
+    try:
+        mem.salvar(SS.sessao.memoria)
+        SS.usar_longa=True
+        SS.aviso_memoria='Referência salva em SQLite neste computador.'
+    except (ValueError,KeyError,OSError,sqlite3.Error):
+        SS.erro_memoria='Não consegui gravar a preferência local. Confira a permissão de escrita.'
+
+
+def esquecer_referencia():
+    try:
+        mem.apagar()
+        SS.pop('usar_longa',None)
+        SS.aviso_memoria='Preferência apagada. Nova conversa também limpa a memória da sessão.'
+    except (OSError,sqlite3.Error):
+        SS.erro_memoria='Não consegui apagar a preferência local.'
+
+
+def quadro_memoria(sessao):
+    try:
+        salva=mem.ler()
+    except (ValueError,OSError,sqlite3.Error):
+        st.warning("Não foi possível ler o SQLite local. A memória da sessão continua disponível.")
+        salva={}
+    with st.container(border=True,key='quadro_memoria',gap='small'):
+        st.markdown("**Memória da sessão**")
+        ativa=mem.resumo(sessao.memoria)
+        if ativa:
+            st.markdown('<span class="pill" translate="no">'+escape(ativa)+'</span>',unsafe_allow_html=True)
+        else:
+            st.caption('Sem ente nesta conversa.')
+        st.markdown("**Memória de longo prazo**")
+        if salva:
+            st.caption('SQLite local · '+mem.resumo(salva))
+        else:
+            st.caption('Sem preferência salva.')
+        if ativa and ativa!=mem.resumo(salva):
+            st.button('Atualizar memória de longo prazo' if salva else 'Salvar na memória de longo prazo',
+                      key='gravar_memoria',on_click=salvar_referencia,width='stretch')
+        if salva:
+            if 'usar_longa' not in SS:
+                SS.usar_longa=True
+            usar=st.checkbox('Usar em novas conversas',key='usar_longa')
+            st.button('Apagar memória salva',on_click=esquecer_referencia,key='apagar_memoria',width='stretch')
+        else:
+            usar=False
+        if 'aviso_memoria' in SS:
+            st.caption(SS.pop('aviso_memoria'))
+        if 'erro_memoria' in SS:
+            st.error(SS.pop('erro_memoria'))
+        st.caption('Só o ente, a UF e o exercício são gravados ao salvar. A preferência pertence à conta local deste computador.')
+    return salva if usar else {}
+
+
 def preparar_exemplo(p):
     SS.pendente=p
 
@@ -173,6 +229,10 @@ def trilha(r):
     if audit.get('estado'):
         st.caption("Parecer independente · "+str(audit['estado']))
     with st.expander("Ver percurso e controles",expanded=r.get('modo','').startswith('lab')):
+        ctx=r.get('contexto',{})
+        if ctx.get("origem") in (mem.LONGA,mem.SESSAO):
+            st.caption("Pergunta com o contexto aplicado")
+            st.text(ctx['consulta'])
         if 'passos' in r:
             for passo in r['passos']:st.text(passo)
         elif delegacoes:
@@ -196,6 +256,10 @@ def saida(r):
     with st.chat_message('assistant'):
         estado=r.get('status','registrada')
         st.caption(f"Turno {r['turno']}    ·    {estado.upper()}    ·    {r['tempo']:.2f} s".replace('.',','))
+        ctx=r.get('contexto') or {}
+        if ctx:
+            dados=ctx['origem']+' · '+ctx['ente']+(' · '+str(ctx['ano']) if ctx.get('ano') else '')
+            st.markdown('<div class="pill" translate="no">'+escape(dados)+'</div>',unsafe_allow_html=True)
         if estado=='retida':
             st.warning(fim.get("resposta","A publicação foi retida."))
         else:
@@ -238,13 +302,9 @@ with st.sidebar:
     elif modo=='Consulta local':
         st.caption(f"{n_bases} arquivos oficiais do CADPREV")
         st.caption("Cadastro e CRP · 4 de dezembro de 2026  \nDRAA · 6 de novembro de 2026")
-        if sessao.memoria.get('alvo'):
-            ente=sessao.memoria['alvo']
-            st.markdown("**Ente em contexto**")
-            st.text(ente['municipio']+' / '+ente['uf'])
-            st.caption("Exercício do DRAA · "+str(sessao.memoria.get('ano')))
     else:
         st.caption("Grafo real do Bloco 40. Serviços externos e modelos simulados.")
+    salva=quadro_memoria(sessao) if modo!='Laboratório' else {}
     if sessao.historico:
         st.download_button("Baixar conversa",json.dumps(sessao.historico,indent=2,ensure_ascii=False),
                            file_name="consulta_rpps.json",mime='application/json',width='stretch')
@@ -295,6 +355,8 @@ else:
     st.caption("O fluxo local usa regras de interpretação e o AgentTool cadastral da v140. A pesquisa jurídica fica no modo Agente v140 · APIs.")
 
 if habilitado and not sessao.historico and not sessao.pausa:
+    if salva:
+        st.info('Nova conversa. A memória de longo prazo está disponível para perguntas sem ente. ' + mem.resumo(salva))
     st.markdown("#### Experimente uma pergunta")
     exemplos=[("Regime previdenciário","Qual o regime previdenciário de Piracicaba/SP?"),("Taxa de administração","Qual a taxa de administração do DF no DRAA de 2026?"),("Segregação de massa","O DF tem segregação de massa em 2026?")]
     with st.container(key="exemplos"):
@@ -337,7 +399,7 @@ if msg and habilitado:
         with st.spinner("Consultando o grafo da v140…" if online else "Conferindo o cadastro e as fontes…"):
             sessao.responder(msg,'online' if online else 'local',autorizar=bool(online and habilitado),
                              perfil=perfil,operador=operador,decisao=decisao,
-                             credenciais=cfg.valores if online else None)
+                             credenciais=cfg.valores if online else None,memoria_salva=salva)
     except Exception as exc:
         st.error("O atendimento foi interrompido. Nenhum pedido foi reenviado automaticamente. Confira as configurações ou abra uma nova conversa. Tipo de ocorrência · "+type(exc).__name__)
     else:
