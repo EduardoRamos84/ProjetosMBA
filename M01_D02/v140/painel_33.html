@@ -1,0 +1,66 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#173449;font:14px/1.5 system-ui,sans-serif;--teal:#006b64;--muted:#496073}header{display:flex;justify-content:space-between;align-items:center;background:#112f42;padding:20px 24px;color:white;border-radius:14px 14px 0 0;border-bottom:4px solid #28b9a5}h1,h2,h3,p{margin:0 0 9px}h1{font-size:23px;letter-spacing:-.6px;margin:3px 0 0}h2{font-size:18px}h3{font-size:14px;color:var(--teal)}small{font-size:12px}header small{color:#9de3db;letter-spacing:1.5px;font-weight:bold}
+main{padding:16px 18px}#kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.box,.stat{border:1px solid #dce5ea;border-radius:11px;background:white;padding:15px;min-width:0;overflow:auto}.stat b{font-size:24px;display:block;color:var(--teal)}.muted,.stat span{color:var(--muted);font-size:12px}.sides{display:grid;grid-template-columns:minmax(229px,28%) 1fr;gap:12px}nav{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px}button,select,input{font:inherit;border:1px solid #d0dce2;border-radius:7px;padding:7px 10px;background:white;color:#27495d;max-width:100%}button,select{cursor:pointer}button:hover{border-color:#00867c;background:#eaf8f7}button.active{background:#006b64;color:white;border-color:#006b64}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #e89438}nav button{font-size:12.5px;font-weight:600}aside select{height:40px;line-height:20px;padding:4px 8px}aside input,aside select,aside button{width:100%;margin:0 0 7px;text-align:left}aside button{display:flex;align-items:center;justify-content:space-between;font-weight:600}aside button small{font-weight:400}#items{overflow:auto;max-height:364px;padding:2px}#pane{max-height:539px;overflow:auto;overflow-wrap:anywhere}.badge{display:inline-block;border-radius:16px;background:#dcf1ee;color:#00534e;padding:3px 9px;font-size:12px;font-weight:600}.warn{background:#fff0da;color:#8c4217}.row{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:8px 0}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:10px;border-radius:8px;margin:6px 0 13px}.rail{height:9px;border-radius:8px;background:#e5edf2;overflow:hidden}.rail i{display:block;background:#118677;height:100%;border-radius:8px}table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:7px 6px;border-bottom:1px solid #e2eaed;text-align:left}th{color:var(--muted);font-size:12px}tr:nth-child(even){background:#f7f9fb}details{border-top:1px solid #d7e5e6;margin-top:9px;padding-top:9px}summary{cursor:pointer;font-weight:bold;color:var(--teal)}.hint{font-size:12px;background:#e4f0f4;color:#2d5169;padding:9px 12px;border-radius:8px;margin:5px 0 10px}code{font-size:12px;user-select:all;overflow-wrap:anywhere}#ref{font-size:12px;margin-bottom:13px}.empty{color:var(--muted);padding:18px 0}
+@media(max-width:720px){.sides{grid-template-columns:1fr}#items{max-height:120px}#kpis{grid-template-columns:1fr 1fr}main{padding:8px}header{padding:12px}h1{font-size:18px}#pane{max-height:none}}
+</style></head><body>
+<header><div><small>M01.D02 &nbsp; / &nbsp; BLOCO 33</small><h1>Observabilidade e avaliação</h1></div><div id="version"></div></header>
+<main><div id="kpis"></div><nav id="tabs"></nav><div id="warnings"></div><div class="sides">
+<aside class="box"><h3>Atendimentos</h3><input id="search" placeholder="Turno, pedido ou assunto" aria-label="Pesquisar atendimento"><select id="filter" aria-label="Filtrar entregas"><option value="">Todos os turnos</option><option value="rev">Revisão humana</option><option value="reg">Sugeridos para regressão</option><option value="neg">Opinião negativa</option><option value="parcial">Parciais</option><option value="retida">Retidos</option><option value="aprovada">Aprovados</option><option value="datada">Datados</option></select><div id="items"></div></aside>
+<section class="box" id="pane" aria-live="polite"></section></div>
+<p class="muted" style="margin-top:12px">Leitura local · Dados do momento em que a 33I foi executada. Para atualizar, execute a 33I novamente.</p></main>
+<script>
+'use strict';
+const D=/*DADOS_33*/, A=D.itens, B=D.ab, el=id=>document.getElementById(id);
+const tabs=['Visão geral','Perguntas e respostas','Rastreamento','Juiz','Evidências','Tempo e tokens','Feedback','Incidentes','Comparação A/B'];
+const esc=v=>String(v??'—').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+const fmt=v=>v==null?'—':Number(v).toLocaleString('pt-BR',{maximumFractionDigits:2}), bool=v=>v==null?'indeterminado':v?'sim':'não', seconds=v=>v==null?'—':fmt(v/1000)+' s';
+const row=(k,v)=>'<div class="row"><span>'+esc(k)+'</span><b>'+esc(v)+'</b></div>', pre=v=>'<pre>'+esc(v)+'</pre>',hint=v=>'<div class="hint">'+esc(v)+'</div>',tag=(v,w=false)=>'<span class="badge '+(w?'warn':'')+'">'+esc(v)+'</span>';
+const bar=(v,n)=>'<div class="rail"><i style="width:'+Math.min(100,100*(v||0)/(n||1))+'%"></i></div>';
+const table=(h,rs)=>'<table><thead><tr>'+h.map(t=>'<th>'+esc(t)+'</th>').join('')+'</tr></thead><tbody>'+rs.map(r=>'<tr>'+r.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+let tab=A.length?0:8,sel=A[0],list=A;
+const labels={incomplete:'Incompleta',human_review:'Revisão humana',clarification:'Esclarecimento',healthy:'Adequada',unsupported:'Sem suporte',retrieval_failure:'Falha de busca',context_loss:'Perda de contexto',tool_failure:'Falha de ferramenta'};
+function tokens(x){let s=(x.sp||[]).filter(j=>j.tipo==='llm');return s.length&&s.every(j=>j.tokens!=null)?s.reduce((v,j)=>v+j.tokens,0):null}
+function counts(key){const c=new Map();for(const x of list){let k=key(x)||'Sem informação';c.set(k,(c.get(k)||0)+1)}return [...c].map(([k,v])=>row(k,v)+bar(v,list.length)).join('')}
+function filters(){
+ const q=el('search').value.trim().toLowerCase(), f=el('filter').value;
+ list=A.filter(x=>(!q||[x.t,x.pedido,x.tema,x.pergunta,x.ente].join(' ').toLowerCase().includes(q))&&(!f||(f==='rev'?x.nota.human_review:f==='reg'?x.nota.recommend_regression:f==='neg'?x.feedback.score===0:x.status===f)));
+ if(!list.includes(sel))sel=list[0];render()
+}
+function render(){
+ el('version').innerHTML=tag(D.versao+' · local');
+ el('warnings').innerHTML=D.avisos.map(hint).join('');
+ el('kpis').innerHTML=[[list.length+'/'+A.length,'Entregas visíveis'],[list.filter(x=>x.remoto==='confirmado').length,'Traces confirmados'],[list.filter(x=>x.nota.human_review).length,'Revisão humana'],[list.filter(x=>x.nota.recommend_regression).length,'Sugestões de regressão']].map(([n,k])=>'<div class="stat"><b>'+n+'</b><span>'+esc(k)+'</span></div>').join('');
+ el('tabs').innerHTML=tabs.map((v,i)=>'<button data-tab="'+i+'" class="'+(tab===i?'active':'')+'" aria-pressed="'+(tab===i)+'">'+v+'</button>').join('');
+ el('items').innerHTML=list.map((r,i)=>'<button data-index="'+i+'" class="'+(r===sel?'active':'')+'"><span>Turno '+esc(r.t)+'</span><small>'+esc(r.status||r.avaliacao)+'</small></button>').join('')||'Sem resultados';
+ let x=sel, p=el('pane'), body='',head='', privacy=hint('Ative MOSTRAR_TEXTOS_33 na 33I para ler o conteúdo filtrado.');
+ if(tab===8){
+   if(!B.casos)body=hint('Nenhum lote encontrado. Selecione a origem na 33I.');
+   else{
+     let z=B.placar;
+     body='<h2>Experimento · '+esc(B.versao)+'</h2><code>'+esc(B.id)+'</code>'+row('Publicação',B.publicacao)+row('Runs e feedbacks confirmados',B.confirmados+' / '+B.feedback);
+     body+=table(['Medida','A','B'],[['resposta','Resposta'],['resposta_pareada','Resposta nos pares válidos'],['primeiro','Primeira ferramenta'],['rota','Rota'],['equipes','Equipes'],['any_order','Qualquer ordem'],['in_order','Ordem relativa'],['exact_match','Sequência exata'],['tokens','Tokens dos alvos'],['mediana_s','Mediana em segundos']].map(([k,t])=>[t,...['A','B'].map(v=>typeof z[v][k]==='number'?fmt(z[v][k]):z[v][k])]));
+     body+=hint('As notas excluem revisões pendentes. Compare A e B pelos pares válidos. Os filtros de conversa não alteram o lote.');
+     for(const l of B.casos){body+='<details><summary>'+esc(l.id)+' · '+esc(l.status)+' · '+esc(l.vencedor==='tie'?'empate':l.vencedor)+'</summary>'+(D.textos?pre(l.motivo):privacy);
+       for(const v of ['A','B']){let r=l[v];body+=row(v+' · '+(r.status||'sem entrega'),r.revisao?'revisão':r.nota)+pre((r.tools||[]).join(' → '))+(D.textos?pre(r.final)+pre(r.motivo):'')+'<code>'+esc(r.trace)+'</code>'}
+       body+='</details>'}
+   }
+ }else if(!x)body=hint('Nenhuma entrega neste filtro.');
+ else{
+   let n=x.nota,fb=x.feedback;
+   head='<div class="row"><h2>Turno '+esc(x.t)+'</h2>'+tag(x.status||x.avaliacao,x.status!=='aprovada')+'</div><div id="ref">Pedido &nbsp; <code>'+esc(x.pedido)+'</code><br>Trace &nbsp; <code>'+esc(x.trace)+'</code></div>';
+   if(tab===0){head='';body='<h2>Entregas do agente</h2>'+counts(r=>r.status)+'<br><h2>Parecer do monitor</h2>'+counts(r=>labels[r.nota.tag]||r.avaliacao)+hint('O pedido de revisão pode acompanhar qualquer rótulo. A revisão, por si só, não comprova erro.')}
+   if(tab===1)body=D.textos?(x.audit?'<h3>Pergunta</h3>'+pre(x.pergunta)+'<h3>Resposta entregue</h3>'+pre(x.answer)+'<h3>Limitações</h3>'+pre(x.limits.join('\n')||'Nenhuma registrada'):hint('Auditoria local indisponível.')):privacy;
+   if(tab===2)body=row('LangSmith',x.remoto)+row('Pausas anteriores',x.pausas)+row('Base',x.base)+table(['Etapa','Estado','Tempo','Tokens'],(x.sp||[]).map(j=>[j.nome,j.erro==='GraphInterrupt'?'pausa':j.erro||j.estado,seconds(j.ms),fmt(j.tokens)]))+hint('A 32K oferece a árvore detalhada de cada trace.');
+   if(tab===3)body=tag(labels[n.tag]||x.avaliacao)+row('Modelo',x.modelo)+row('Suporte documental',bool(n.grounded))+row('Resposta completa',bool(n.complete))+row('Contexto preservado',bool(n.context_preserved))+row('Revisão humana',bool(n.human_review))+row('Enviar à regressão',bool(n.recommend_regression))+(D.textos?pre(n.rationale):privacy)+row('Registro automático',x.sdk_avaliacao);
+   if(tab===4)body=row('Fontes da entrega',x.nfontes)+table(['Base','Candidatos','Selecionados','Revalidado'],(x.vs||[]).map(v=>[v.usado,v.candidatos,v.selecionados,bool(v.revalidado)]))+(D.textos?'<h3>Referências</h3>'+pre((x.fontes||[]).join('\n')||'Sem referências locais')+'<h3>Extratos usados pelo juiz</h3>'+pre(x.trechos.join('\n\n')||'Sem extratos salvos nesta versão.'):privacy);
+   if(tab===5)body=row('Espera na fila',x.espera==null?'—':fmt(x.espera)+' s')+row('Execução da entrega',seconds(x.ms))+row('Etapa antes da pausa',seconds(x.pausa_ms))+row('Juiz online',seconds(x.juiz_ms))+row('Tokens dos modelos no trace',fmt(tokens(x)))+hint('A v108 não separava o tempo do juiz. Os tempos internos podem se sobrepor.')+list.map(r=>row('Turno '+r.t,seconds(r.ms))+bar(r.ms,Math.max(...list.map(a=>a.ms||0)))).join('');
+   if(tab===6)body=row('Opinião humana',fb.score==null?'sem registro':fb.score?'positiva':'negativa')+(fb.data?row('Data',fb.data)+row('Envio',fb.sdk)+(D.textos?pre(fb.comentario):privacy):'')+hint('Selecione o ID do pedido acima. Registre sua opinião na 33J e rode a 33I para atualizar. Nenhum feedback é enviado por este painel.');
+   if(tab===7)body=row('Candidato a revisão',bool(x.candidato))+row('Sugerido pelo monitor',bool(n.recommend_regression))+row('Sinal humano negativo',bool(fb.score===0))+hint('Use a 33L para revisar um pedido. A promoção ocorre na 33.13 após a conferência humana.')+table(['Turno','Sinal','Opinião'],list.filter(r=>r.candidato).map(r=>[r.t,labels[r.nota.tag]||r.avaliacao,r.feedback.score==null?'—':r.feedback.score?'positiva':'negativa']));
+ }
+ p.innerHTML=head+body;p.scrollTop=0;
+}
+el('tabs').onclick=e=>{const b=e.target.closest('button');if(b){tab=+b.dataset.tab;render()}};
+el('items').onclick=e=>{let b=e.target.closest('button');if(b){sel=list[+b.dataset.index];if(tab===0||tab===8)tab=1;render()}};
+el('filter').onchange=filters;el('search').oninput=filters;render();
+</script></body></html>

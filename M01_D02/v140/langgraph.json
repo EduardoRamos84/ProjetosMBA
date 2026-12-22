@@ -1,0 +1,12 @@
+{
+  "dependencies": [
+    "."
+  ],
+  "graphs": {
+    "agente_previdenciario": "./servir_31.py:grafo"
+  },
+  "auth": {
+    "path": "./acesso_31.py:auth"
+  },
+  "env": ".env"
+}

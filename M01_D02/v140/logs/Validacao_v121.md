@@ -1,0 +1,403 @@
+# v121 · Leitura do DRAA, escopo municipal e limites do consenso
+
+[Início do principal](https://colab.research.google.com/drive/1-7RlWRxb6QgfEXAuTNplvi7uaN-Aa314#scrollTo=inicio19) · [36J](https://colab.research.google.com/drive/1-7RlWRxb6QgfEXAuTNplvi7uaN-Aa314#scrollTo=b36j-codigo) · [36K.1A](https://colab.research.google.com/drive/1-7RlWRxb6QgfEXAuTNplvi7uaN-Aa314#scrollTo=b36k-consenso-codigo) · [Início do auxiliar](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=aux-inicio) · [36.1](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=lab36-1-codigo) · [36.3A](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=lab36-consenso-codigo) · [36.3B](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=lab36-debate-codigo) · [36.3C opcional](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=lab36-releitura-codigo) · [36.6D](https://colab.research.google.com/drive/1R72wz9HkJTH15J7ewRmhBCPG2pssvTE8#scrollTo=lab36-trilha-codigo) · [Drive](https://drive.google.com/drive/folders/1BpPjs_Yj2DTO8qrZ6Zxqry-m7x6VGSse)
+
+[Atendimentos da v120](https://github.com/EduardoRamos84/MBA/blob/main/M01_D02/v121/logs/Analise_v120.md) · [P110](https://github.com/EduardoRamos84/MBA/blob/main/M01_D02/v121/logs/P110_v121.md) · [Verificações da v121](https://github.com/EduardoRamos84/MBA/blob/main/M01_D02/v121/logs/Validacao_v121.md) · [Auditoria das aulas 1 a 7](https://github.com/EduardoRamos84/MBA/blob/main/M01_D02/v121/logs/Revisao_aulas_1_a_7_v120.md)
+
+A execução da v120 no Colab registrou nove perguntas em três conversas, com três respostas classificadas localmente como aprovadas e seis parciais. Foram 66 chamadas de modelo, 135.248 tokens e 17 chamadas de ferramenta. As nove entregas tiveram confirmação do SDK salva. O consenso não realizou chamadas de modelo. A 36.3C foi executada com a autorização desligada.
+
+Na v121, o Supervisor considera também uma leitura curta do campo. O retorno completo do DRAA é associado à origem específica da segregação, ao ente, ao exercício e à leitura. Uma única intenção municipal válida permite completar um marcador genérico da busca vetorial. Perguntas exclusivas sobre o campo recebem uma síntese sem os quadros alheios ao pedido. A trilha distingue a ausência de prova, a falta de participantes, o acordo inicial e as revisões. O conflito entre fontes permanece com o árbitro.
+
+Os formulários da 36J, da 36.4 e da 36.3C admitem até cinco medições e até 15 invocações de consenso por proposição. São até três posições iniciais e quatro revisões de até três agentes. Há registro de duração, chamada, modelo, papel, rodada e tokens disponíveis. O limiar opcional em USD usa preços de entrada e saída informados pelo operador por milhão de tokens, nos grupos demais e normativo. Sem tarifas, só se controla a quantidade de invocações. Os valores são estimativas. O controle monetário verifica o acumulado antes da próxima chamada, sem impedir que a última ultrapasse o limiar. Consultas anteriores ao debate, repetições internas de provedor e juízes têm consumo separado.
+
+**Verificação local** · Foram preservadas 881 células do principal e 225 do auxiliar, na ordem anterior. Passaram 332 testes Python e duas verificações JavaScript. Os seis retornos cadastrais históricos foram reconhecidos e quatro pedidos vetoriais recompostos com o município correto, sem nova consulta. Os testes de debate usaram modelos de controle. A demonstração de uma divergência espontânea na v121 permanece pendente. Nenhum teste pago foi realizado pelo assistente.
+
+**Próxima verificação** · Conferir uma conversa persistente da v121, a precisão da consulta normativa e a trilha de cada tarefa. Comparar a 36K.1A do principal com a 36.6D do auxiliar. Manter a comparação 33H e 35J da P102. Apresentar a estratégia da Aula 8 antes da implementação de 5.4 a 5.6.
+
+## Validação da integração
+
+As seis leituras foram reconstruídas em memória com os retornos reais das ferramentas na v120. A coleta identificou o campo na fonte CSV de segregação em cada uma. A recomposição dos quatro pedidos vetoriais recebeu o ente correto, duas vezes Piracicaba e duas vezes Barueri. Não se consultou o acervo de novo. O material das conversas permaneceu fora do agente.
+
+Em ensaios independentes, uma leitura curta e uma completa foram passadas pelo Supervisor e pelo subgrafo até o registro de auditoria. Os provedores e pareceres foram substituídos. O cenário de discordância controlada atingiu a quarta medição em 12 chamadas simuladas. A falta de evidências não foi convertida em concordância. Nos testes de limites, o saldo de cinco chamadas permitiu a primeira medição com três agentes e impediu uma segunda rodada incompleta. As tarifas fictícias do teste não são preços dos fornecedores.
+
+### Evidência técnica
+
+- Aberturas e preservação de configurações verificadas em ambientes de controle. O servidor local foi exercitado pelo SDK sem provedor pago.
+- Duas verificações JavaScript aprovadas cobrem os avisos do painel e a interação de pausa.
+- Os testes verificam a declaração civil, os limites, a privacidade e a montagem das chamadas. A qualidade das decisões de cada LLM e o faturamento real continuam pendentes.
+- A reconstituição local não valida vigência jurídica, resultados da busca corrigida nem uma nova publicação no LangSmith.
+
+### Testes Python por módulo
+
+- [verificar_abertura_110.py](../validacao/verificar_abertura_110.py) · 10
+- [verificar_ajustes_110.py](../validacao/verificar_ajustes_110.py) · 11
+- [verificar_autonomia_113.py](../validacao/verificar_autonomia_113.py) · 10
+- [verificar_avaliacao_110.py](../validacao/verificar_avaliacao_110.py) · 11
+- [verificar_blocos_113.py](../validacao/verificar_blocos_113.py) · 9
+- [verificar_consenso_36.py](../validacao/verificar_consenso_36.py) · 8
+- [verificar_consolidacao_117.py](../validacao/verificar_consolidacao_117.py) · 15
+- [verificar_contexto_116.py](../validacao/verificar_contexto_116.py) · 15
+- [verificar_controle_turno.py](../validacao/verificar_controle_turno.py) · 10
+- [verificar_correcao_110.py](../validacao/verificar_correcao_110.py) · 10
+- [verificar_debate_120.py](../validacao/verificar_debate_120.py) · 15
+- [verificar_escopo_110.py](../validacao/verificar_escopo_110.py) · 14
+- [verificar_evidencias_110.py](../validacao/verificar_evidencias_110.py) · 6
+- [verificar_exportacao_110.py](../validacao/verificar_exportacao_110.py) · 13
+- [verificar_fila.py](../validacao/verificar_fila.py) · 5
+- [verificar_governanca.py](../validacao/verificar_governanca.py) · 6
+- [verificar_independencia_95.py](../validacao/verificar_independencia_95.py) · 7
+- [verificar_integracao_110.py](../validacao/verificar_integracao_110.py) · 9
+- [verificar_integracao_115.py](../validacao/verificar_integracao_115.py) · 5
+- [verificar_integracao_121.py](../validacao/verificar_integracao_121.py) · 15
+- [verificar_local_114.py](../validacao/verificar_local_114.py) · 8
+- [verificar_observacao_110.py](../validacao/verificar_observacao_110.py) · 10
+- [verificar_p110_118.py](../validacao/verificar_p110_118.py) · 7
+- [verificar_painel_110.py](../validacao/verificar_painel_110.py) · 10
+- [verificar_paridade_120.py](../validacao/verificar_paridade_120.py) · 11
+- [verificar_pesquisa_vetorial_110.py](../validacao/verificar_pesquisa_vetorial_110.py) · 7
+- [verificar_producao_110.py](../validacao/verificar_producao_110.py) · 9
+- [verificar_protecao_95.py](../validacao/verificar_protecao_95.py) · 9
+- [verificar_qualidade_95.py](../validacao/verificar_qualidade_95.py) · 12
+- [verificar_retomada_110.py](../validacao/verificar_retomada_110.py) · 8
+- [verificar_revisao_95.py](../validacao/verificar_revisao_95.py) · 11
+- [verificar_router_112.py](../validacao/verificar_router_112.py) · 10
+- [verificar_servico_110.py](../validacao/verificar_servico_110.py) · 5
+- [verificar_servico_112.py](../validacao/verificar_servico_112.py) · 1
+- [verificar_titulares_95.py](../validacao/verificar_titulares_95.py) · 10
+
+<details><summary>Identificadores executados</summary>
+
+- `v121.validacao.verificar_independencia_95.Abertura.test_a2a_e_limite_acumulado`
+- `v121.validacao.verificar_independencia_95.Abertura.test_grafo_direto`
+- `v121.validacao.verificar_independencia_95.Abertura.test_manual`
+- `v121.validacao.verificar_independencia_95.Abertura.test_mesmo_nome_e_reabertura`
+- `v121.validacao.verificar_independencia_95.Abertura.test_painel_completo`
+- `v121.validacao.verificar_independencia_95.Abertura.test_perguntas_diretas`
+- `v121.validacao.verificar_independencia_95.Abertura.test_teclado_e_privacidade`
+- `v121.validacao.verificar_servico_110.Servico.test_auxiliar`
+- `v121.validacao.verificar_servico_110.Servico.test_painel`
+- `v121.validacao.verificar_servico_110.Observar.test_retomada_observada`
+- `v121.validacao.verificar_titulares_95.ValidarCRP.test_adulteracao`
+- `v121.validacao.verificar_titulares_95.ValidarCRP.test_ressalva_de_data`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_503_temporario`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_data`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_destinos`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_df`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_duplicidade`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_ficha_seguinte_e_vice`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_municipio`
+- `v121.validacao.verificar_titulares_95.ValidarTitular.test_nao_repetir_403`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_aviso_misto_preservado`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_crp_atual`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_csv_integro`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_diagnostico_separado`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_dois_entes`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_fonte_e_conteudo`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_limites_do_pedido`
+- `v121.validacao.verificar_qualidade_95.Cobertura.test_normalizacao_restrita`
+- `v121.validacao.verificar_qualidade_95.Continuidade.test_escopo_e_expiracao`
+- `v121.validacao.verificar_qualidade_95.Continuidade.test_janela`
+- `v121.validacao.verificar_qualidade_95.Continuidade.test_pausa_exige_reserva_propria`
+- `v121.validacao.verificar_qualidade_95.Continuidade.test_sem_reserva`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_ambiguidade`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_cadastro_insuficiente`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_complemento`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_correcao`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_dados_incompativeis`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_limites`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_marcadores`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_prova_do_cargo`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_rubrica_e_contradicao`
+- `v121.validacao.verificar_controle_turno.ControleTurno.test_trocas`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_33_3_com_cliente_real_e_transporte_simulado`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_criterios`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_dataset`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_formatos`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_juiz`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_lote`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_online`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_promocao`
+- `v121.validacao.verificar_avaliacao_110.Avaliar.test_sincronizacao`
+- `v121.validacao.verificar_avaliacao_110.Integracao.test_33h`
+- `v121.validacao.verificar_avaliacao_110.Integracao.test_variantes`
+- `v121.validacao.verificar_correcao_110.Atendimento.test_cargo_sem_prova`
+- `v121.validacao.verificar_correcao_110.Atendimento.test_contexto_confirmado`
+- `v121.validacao.verificar_correcao_110.Atendimento.test_erro_na_ferramenta`
+- `v121.validacao.verificar_correcao_110.Atendimento.test_roteamento_geral`
+- `v121.validacao.verificar_correcao_110.Testes.test_artigo_e_remissao`
+- `v121.validacao.verificar_correcao_110.Testes.test_chave_somente_no_cache`
+- `v121.validacao.verificar_correcao_110.Testes.test_falhas_web`
+- `v121.validacao.verificar_correcao_110.Testes.test_memoria`
+- `v121.validacao.verificar_correcao_110.Testes.test_pdf_e_vetor`
+- `v121.validacao.verificar_correcao_110.Testes.test_thread_pedido_e_modalidade`
+- `v121.validacao.verificar_retomada_110.Retomada.test_consulta_sem_dataset`
+- `v121.validacao.verificar_retomada_110.Retomada.test_conteudo_divergente`
+- `v121.validacao.verificar_retomada_110.Retomada.test_erro_sanitizado`
+- `v121.validacao.verificar_retomada_110.Retomada.test_nulo_opcional`
+- `v121.validacao.verificar_retomada_110.Retomada.test_reler_ausente`
+- `v121.validacao.verificar_retomada_110.Retomada.test_retomar_nota_sem_reenviar_execucoes`
+- `v121.validacao.verificar_retomada_110.Retomada.test_sdk_assincrono_em_notebook`
+- `v121.validacao.verificar_retomada_110.Retomada.test_sem_escrita`
+- `v121.validacao.verificar_producao_110.Testes.test_carga_repetida`
+- `v121.validacao.verificar_producao_110.Testes.test_credenciais`
+- `v121.validacao.verificar_producao_110.Testes.test_entrada_e_saida`
+- `v121.validacao.verificar_producao_110.Testes.test_fidelidade`
+- `v121.validacao.verificar_producao_110.Testes.test_modelos`
+- `v121.validacao.verificar_producao_110.Testes.test_modos`
+- `v121.validacao.verificar_producao_110.Testes.test_recorte`
+- `v121.validacao.verificar_producao_110.Testes.test_t9_t10`
+- `v121.validacao.verificar_producao_110.Testes.test_terra`
+- `v121.validacao.verificar_autonomia_113.Historico.test_resumo_da_conversa_no_grafo`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_144`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_declaracao_e_norma`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_orientacao_e_exclusao`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_regime_com_ente_resolvido`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_regime_mesmo_ente`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_restricao`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_trecho_conferido`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_troca_indevida`
+- `v121.validacao.verificar_autonomia_113.Pesquisa.test_web_limitada`
+- `v121.validacao.verificar_router_112.Grafo.test_desvio`
+- `v121.validacao.verificar_router_112.Grafo.test_historico`
+- `v121.validacao.verificar_router_112.Grafo.test_protecao_antes_do_router`
+- `v121.validacao.verificar_router_112.Grafo.test_rodadas`
+- `v121.validacao.verificar_router_112.Grafo.test_sem_delegacao`
+- `v121.validacao.verificar_router_112.Grafo.test_sessao_e_filtros`
+- `v121.validacao.verificar_router_112.Politica.test_composta_e_custeio`
+- `v121.validacao.verificar_router_112.Politica.test_custeio_com_e_sem_prova`
+- `v121.validacao.verificar_router_112.Politica.test_esquema_fechado`
+- `v121.validacao.verificar_router_112.Politica.test_matriz`
+- `v121.validacao.verificar_abertura_110.Abertura.test_a2a_e_limite_acumulado`
+- `v121.validacao.verificar_abertura_110.Abertura.test_grafo_direto`
+- `v121.validacao.verificar_abertura_110.Abertura.test_manual`
+- `v121.validacao.verificar_abertura_110.Abertura.test_mesmo_nome_e_reabertura`
+- `v121.validacao.verificar_abertura_110.Abertura.test_painel_completo`
+- `v121.validacao.verificar_abertura_110.Abertura.test_perguntas_diretas`
+- `v121.validacao.verificar_abertura_110.Abertura.test_teclado_e_privacidade`
+- `v121.validacao.verificar_abertura_110.Casos96.test_contexto_na_ferramenta`
+- `v121.validacao.verificar_abertura_110.Casos96.test_modelos_dos_papeis`
+- `v121.validacao.verificar_abertura_110.Casos96.test_t5_e_opcoes_desligadas`
+- `v121.validacao.verificar_protecao_95.Protecao.test_amostra`
+- `v121.validacao.verificar_protecao_95.Protecao.test_conflito_mesmo_recorte`
+- `v121.validacao.verificar_protecao_95.Protecao.test_contexto`
+- `v121.validacao.verificar_protecao_95.Protecao.test_envio_direto_e_reabertura`
+- `v121.validacao.verificar_protecao_95.Protecao.test_grafo_entrada_obrigatoria`
+- `v121.validacao.verificar_protecao_95.Protecao.test_indisponibilidade_nao_pontua`
+- `v121.validacao.verificar_protecao_95.Protecao.test_mascarar_e_reaplicar`
+- `v121.validacao.verificar_protecao_95.Protecao.test_prevencao_e_relato`
+- `v121.validacao.verificar_protecao_95.Protecao.test_risco_prevalece`
+- `v121.validacao.verificar_escopo_110.Escopos.test_federal_com_distrito`
+- `v121.validacao.verificar_escopo_110.Escopos.test_literal`
+- `v121.validacao.verificar_escopo_110.Escopos.test_locais`
+- `v121.validacao.verificar_escopo_110.Escopos.test_misto`
+- `v121.validacao.verificar_escopo_110.Escopos.test_negacao`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_exclusao_expressa`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_fila_completa`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_filtro_ate_citacao`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_outra_lei`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_pdf_e_web`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_planejador_e_tarefa`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_revalidacao_estrita`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_sem_dispositivo`
+- `v121.validacao.verificar_escopo_110.Fluxo.test_versoes_distintas`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_causas_independentes`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_exige_concordancia_sem_conflito`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_percurso_efetivo`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_pesquisa_e_vinculo`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_premissa_sem_resposta_fixa`
+- `v121.validacao.verificar_evidencias_110.Evidencias.test_turno_e_pagina`
+- `v121.validacao.verificar_ajustes_110.Atendimento.test_fornecedores`
+- `v121.validacao.verificar_ajustes_110.Atendimento.test_prazo`
+- `v121.validacao.verificar_ajustes_110.Atendimento.test_reuso`
+- `v121.validacao.verificar_ajustes_110.Atendimento.test_sete_conceitos`
+- `v121.validacao.verificar_ajustes_110.Controle.test_aviso`
+- `v121.validacao.verificar_ajustes_110.Controle.test_campos`
+- `v121.validacao.verificar_ajustes_110.Controle.test_escopo`
+- `v121.validacao.verificar_ajustes_110.Controle.test_juiz`
+- `v121.validacao.verificar_ajustes_110.Controle.test_misto`
+- `v121.validacao.verificar_ajustes_110.Controle.test_norma`
+- `v121.validacao.verificar_ajustes_110.Controle.test_regime`
+- `v121.validacao.verificar_servico_110.Servico.test_previa`
+- `v121.validacao.verificar_servico_110.Servico.test_servico`
+- `v121.validacao.verificar_fila.ControleDeFila.test_continuacao_chega_antes_da_entrega`
+- `v121.validacao.verificar_fila.ControleDeFila.test_falha_preserva_fila_sem_repeticao_automatica`
+- `v121.validacao.verificar_fila.ControleDeFila.test_identificador_repetido`
+- `v121.validacao.verificar_fila.ControleDeFila.test_isolamento_e_reserva`
+- `v121.validacao.verificar_fila.ControleDeFila.test_pausa_reaberta_e_resposta_vinculada`
+- `v121.validacao.verificar_governanca.Governanca.test_entradas`
+- `v121.validacao.verificar_governanca.Governanca.test_entrega`
+- `v121.validacao.verificar_governanca.Governanca.test_omissao`
+- `v121.validacao.verificar_governanca.Governanca.test_regra_delegacao`
+- `v121.validacao.verificar_governanca.Governanca.test_responsabilidade`
+- `v121.validacao.verificar_governanca.Governanca.test_retorno_externo`
+- `v121.validacao.verificar_revisao_95.Entrega.test_ausencia_e_mudanca_de_nome`
+- `v121.validacao.verificar_revisao_95.Entrega.test_cobertura_total`
+- `v121.validacao.verificar_revisao_95.Entrega.test_csv_diferente`
+- `v121.validacao.verificar_revisao_95.Entrega.test_csv_e_data`
+- `v121.validacao.verificar_revisao_95.Entrega.test_interrupcao`
+- `v121.validacao.verificar_revisao_95.Entrega.test_juiz_desligado`
+- `v121.validacao.verificar_revisao_95.Entrega.test_outra_leitura`
+- `v121.validacao.verificar_revisao_95.Entrega.test_recorte_sem_contatos`
+- `v121.validacao.verificar_revisao_95.Entrega.test_roteiro_fontes`
+- `v121.validacao.verificar_revisao_95.Entrega.test_sem_repetir_bloqueio`
+- `v121.validacao.verificar_revisao_95.Entrega.test_veto_final_ou_erro`
+- `v121.validacao.verificar_servico_112.Comparacao.test_dois_servicos`
+- `v121.validacao.verificar_observacao_110.Contexto.test_df`
+- `v121.validacao.verificar_observacao_110.Contexto.test_outra_norma`
+- `v121.validacao.verificar_observacao_110.Contexto.test_prova`
+- `v121.validacao.verificar_observacao_110.Contexto.test_troca`
+- `v121.validacao.verificar_observacao_110.Controle.test_celulas`
+- `v121.validacao.verificar_observacao_110.Controle.test_chave`
+- `v121.validacao.verificar_observacao_110.Controle.test_indisponivel`
+- `v121.validacao.verificar_observacao_110.Controle.test_local`
+- `v121.validacao.verificar_observacao_110.Controle.test_sdk_sem_rede`
+- `v121.validacao.verificar_observacao_110.Controle.test_tokens`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_continua_sem_conexao`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_falha_no_drive`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_local_e_previa`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_origem_historica`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_reutiliza_leitura_e_exibe`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_selecao`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_32k_sem_envio_nao_chama_sdk`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_arvore_incompleta_ou_divergente`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_falha_sem_excecao`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_leitura_e_preservacao`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_opcoes`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_recibo_nao_e_releitura`
+- `v121.validacao.verificar_exportacao_110.Pacotes.test_sem_chave`
+- `v121.validacao.verificar_painel_110.Painel.test_banco_ausente`
+- `v121.validacao.verificar_painel_110.Painel.test_comparacao_nomeada`
+- `v121.validacao.verificar_painel_110.Painel.test_filtro_vazio_e_versao`
+- `v121.validacao.verificar_painel_110.Painel.test_fora_da_base`
+- `v121.validacao.verificar_painel_110.Painel.test_linha_divergente`
+- `v121.validacao.verificar_painel_110.Painel.test_marcos_e_diagnostico`
+- `v121.validacao.verificar_painel_110.Painel.test_modo_tecnico`
+- `v121.validacao.verificar_painel_110.Painel.test_recibo_nao_cria_etapas`
+- `v121.validacao.verificar_painel_110.Painel.test_texto_e_isolamento`
+- `v121.validacao.verificar_painel_110.Painel.test_turno_divergente`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_assinatura_e_origem`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_citacao_e_limite`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_equipe`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_falha_de_leitura`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_interromper_e_retomar`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_prova_e_privacidade`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_retomada_no_conferente_do_notebook`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_revisao_e_vinculo`
+- `v121.validacao.verificar_integracao_110.Integracao109.test_tipo_e_ordem_sdk`
+- `v121.validacao.verificar_pesquisa_vetorial_110.ModosNoAtendimento.test_bloqueia_retorno_com_modo_diferente`
+- `v121.validacao.verificar_pesquisa_vetorial_110.ModosNoAtendimento.test_seis_ordens_painel_e_previa`
+- `v121.validacao.verificar_pesquisa_vetorial_110.ModosNoAtendimento.test_troca_de_modo_com_fila_e_auditoria`
+- `v121.validacao.verificar_pesquisa_vetorial_110.Pesquisa.test_municipio_com_cobertura_e_eventos`
+- `v121.validacao.verificar_pesquisa_vetorial_110.Pesquisa.test_municipio_sem_cobertura`
+- `v121.validacao.verificar_pesquisa_vetorial_110.Pesquisa.test_prazo_depois_do_progresso`
+- `v121.validacao.verificar_pesquisa_vetorial_110.Pesquisa.test_tres_modos_e_retorno`
+- `v121.validacao.verificar_blocos_113.Blocos.test_30`
+- `v121.validacao.verificar_blocos_113.Blocos.test_31`
+- `v121.validacao.verificar_blocos_113.Blocos.test_32`
+- `v121.validacao.verificar_blocos_113.Blocos.test_33`
+- `v121.validacao.verificar_blocos_113.Blocos.test_33_aux_servico_proprio`
+- `v121.validacao.verificar_blocos_113.Blocos.test_34`
+- `v121.validacao.verificar_blocos_113.Blocos.test_35`
+- `v121.validacao.verificar_blocos_113.Blocos.test_36`
+- `v121.validacao.verificar_blocos_113.Blocos.test_auxiliar`
+- `v121.validacao.verificar_local_114.Autonomia.test_escopo_especifico`
+- `v121.validacao.verificar_local_114.Autonomia.test_escopo_geral`
+- `v121.validacao.verificar_local_114.Autonomia.test_municipio_ambiguo`
+- `v121.validacao.verificar_local_114.Interacao.test_sem_antecedente_nao_pesquisa`
+- `v121.validacao.verificar_local_114.Local.test_ambos`
+- `v121.validacao.verificar_local_114.Local.test_estruturado_sem_rastro`
+- `v121.validacao.verificar_local_114.Local.test_ocultar`
+- `v121.validacao.verificar_local_114.Local.test_simples_sem_rastro`
+- `v121.validacao.verificar_integracao_115.Integracao.test_autoridade`
+- `v121.validacao.verificar_integracao_115.Integracao.test_complementar`
+- `v121.validacao.verificar_integracao_115.Integracao.test_continuidade`
+- `v121.validacao.verificar_integracao_115.Integracao.test_etapas_33`
+- `v121.validacao.verificar_integracao_115.Integracao.test_painel_completo`
+- `v121.validacao.verificar_contexto_116.Contexto.test_apoio`
+- `v121.validacao.verificar_contexto_116.Contexto.test_certificado`
+- `v121.validacao.verificar_contexto_116.Contexto.test_complemento`
+- `v121.validacao.verificar_contexto_116.Contexto.test_exercicio_do_usuario`
+- `v121.validacao.verificar_contexto_116.Contexto.test_geral`
+- `v121.validacao.verificar_contexto_116.Contexto.test_historico`
+- `v121.validacao.verificar_contexto_116.Contexto.test_limites`
+- `v121.validacao.verificar_contexto_116.Contexto.test_navegacao`
+- `v121.validacao.verificar_contexto_116.Contexto.test_nova_leitura`
+- `v121.validacao.verificar_contexto_116.Contexto.test_pares`
+- `v121.validacao.verificar_contexto_116.Contexto.test_roteiro`
+- `v121.validacao.verificar_contexto_116.Contexto.test_sem_reuso_cruzado`
+- `v121.validacao.verificar_contexto_116.Contexto.test_troca_de_conversa`
+- `v121.validacao.verificar_contexto_116.Contexto.test_troca_explicita`
+- `v121.validacao.verificar_contexto_116.Contexto.test_whitelist`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_alternativa_oficial`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_atualizar`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_catalogo`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_pareamento`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_pdf`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_publicacao_da_entrega_real_do_servico_local`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_recusa`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_separar`
+- `v121.validacao.verificar_consolidacao_117.Autonomia.test_servico_ambiguo`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_controle`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_conversa`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_desligado`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_pausa`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_protecao`
+- `v121.validacao.verificar_consolidacao_117.Privacidade.test_sem_textos_em_arquivo`
+- `v121.validacao.verificar_consenso_36.Consenso.test_abstencao`
+- `v121.validacao.verificar_consenso_36.Consenso.test_conflito_distinto`
+- `v121.validacao.verificar_consenso_36.Consenso.test_divergencia_real`
+- `v121.validacao.verificar_consenso_36.Consenso.test_grafo`
+- `v121.validacao.verificar_consenso_36.Consenso.test_limite`
+- `v121.validacao.verificar_consenso_36.Consenso.test_outro_ente_e_exercicio`
+- `v121.validacao.verificar_consenso_36.Consenso.test_sem_divergencia`
+- `v121.validacao.verificar_consenso_36.Consenso.test_sem_fonte`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_abstencao_renormaliza`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_ajuste_invalido_retem_rodada`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_baixo_apoio`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_falha_e_privacidade`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_fontes_conflitantes`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_identidade_da_fonte`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_limites_pydantic`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_modelos_por_papel_e_dados`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_par_invalido`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_revisao_simultanea`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_sem_debate_por_acordo`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_sem_prova_e_outro_ente`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_servico_usa_tres_papeis`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_teto_rodadas`
+- `v121.validacao.verificar_debate_120.DebateAutonomo.test_varios_campos`
+- `v121.validacao.verificar_paridade_120.Paridade.test_32_isolado`
+- `v121.validacao.verificar_paridade_120.Paridade.test_36_3c_opcional`
+- `v121.validacao.verificar_paridade_120.Paridade.test_auxiliar_28_e_29`
+- `v121.validacao.verificar_paridade_120.Paridade.test_auxiliar_35`
+- `v121.validacao.verificar_paridade_120.Paridade.test_auxiliar_36`
+- `v121.validacao.verificar_paridade_120.Paridade.test_contrato_em_falta`
+- `v121.validacao.verificar_paridade_120.Paridade.test_entrada_direta`
+- `v121.validacao.verificar_paridade_120.Paridade.test_fundamentos`
+- `v121.validacao.verificar_paridade_120.Paridade.test_laboratorio_local`
+- `v121.validacao.verificar_paridade_120.Paridade.test_montagem_didatica_8_a_11`
+- `v121.validacao.verificar_paridade_120.Paridade.test_troca_ou_perda_de_controle`
+- `v121.validacao.verificar_p110_118.Continuidade.test_confirmacao_vinculada`
+- `v121.validacao.verificar_p110_118.Continuidade.test_mesmo_ente_e_dois_assuntos`
+- `v121.validacao.verificar_p110_118.Continuidade.test_multiplos`
+- `v121.validacao.verificar_p110_118.Continuidade.test_outra_sessao`
+- `v121.validacao.verificar_p110_118.Continuidade.test_recorte_antes_do_limite`
+- `v121.validacao.verificar_p110_118.Independencia.test_mesmo_nome`
+- `v121.validacao.verificar_p110_118.Independencia.test_ordem`
+- `v121.validacao.verificar_integracao_121.Fluxo.test_ambiguidade`
+- `v121.validacao.verificar_integracao_121.Fluxo.test_campo`
+- `v121.validacao.verificar_integracao_121.Fluxo.test_escopo_da_resposta`
+- `v121.validacao.verificar_integracao_121.Fluxo.test_supervisor_ate_registro`
+- `v121.validacao.verificar_integracao_121.Limites.test_acordo`
+- `v121.validacao.verificar_integracao_121.Limites.test_ausencia`
+- `v121.validacao.verificar_integracao_121.Limites.test_desligar`
+- `v121.validacao.verificar_integracao_121.Limites.test_entradas_invalidas`
+- `v121.validacao.verificar_integracao_121.Limites.test_rodada_inteira`
+- `v121.validacao.verificar_integracao_121.Limites.test_tarifas_ficticias`
+- `v121.validacao.verificar_integracao_121.Limites.test_teto`
+- `v121.validacao.verificar_integracao_121.Limites.test_tokens`
+- `v121.validacao.verificar_integracao_121.Limites.test_uso_ausente`
+- `v121.validacao.verificar_integracao_121.Municipio.test_escopo`
+- `v121.validacao.verificar_integracao_121.Municipio.test_resolver`
+
+</details>

@@ -1,0 +1,25 @@
+{
+  "referencia": "2026-12-04",
+  "origem": "https://www.gov.br/previdencia/pt-br/assuntos/rpps/estatisticas-e-informacoes-dos-rpps-1/estatisticas-informacoes-dos-rpps",
+  "obtido": "2026-12-18",
+  "recursos": {
+    "historico": {
+      "arquivo": "4-Histórico dos Regimes Previdênciários.csv",
+      "sha256": "a11e6398ca17760ac2bfb094275b67a08cdfbf1b2a63de6a981d82f90e2d9e12",
+      "registros": 20562,
+      "pasta_oficial": "https://mtegovbr-my.sharepoint.com/:f:/g/personal/fernando_peixoto_previdencia_gov_br/IgC9nYH2F48mSZl3GZ149xn6AVSaqWwnoVsKKXeCI1VjA5w?e=Nz8xJW"
+    },
+    "regime": {
+      "arquivo": "2-Regime Entes Federativos.csv",
+      "sha256": "9f7a67bae8276489c73fa79f713efc4513f91a54225f60c80b1367f3e5046e0d",
+      "registros": 5596,
+      "pasta_oficial": "https://mtegovbr-my.sharepoint.com/:f:/g/personal/fernando_peixoto_previdencia_gov_br/IgBWRRwbMcHgTbxsJq3To9A9AUc5waogc6k53ImIyaYKCfU?e=o4f9ly"
+    },
+    "crp": {
+      "arquivo": "5.1-CRP_API_CADPREV04122026.csv",
+      "sha256": "c6b03ed4e6fb53c14687024fdeec296854c39136a77a5ba6f8f4ffa4f2b481d7",
+      "registros": 5459,
+      "pasta_oficial": "https://mtegovbr-my.sharepoint.com/:f:/g/personal/fernando_peixoto_previdencia_gov_br/IgAqXGw2EyFnSJT-ocSG6yFbAYdgLkBdtZrpK-9xx45yJx4?e=7ecT5W"
+    }
+  }
+}

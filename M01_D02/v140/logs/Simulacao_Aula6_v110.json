@@ -1,0 +1,36 @@
+{
+  "tipo": "SIMULAÇÃO DIDÁTICA · feedback fictício",
+  "ambiente": "Colab",
+  "caso": "DS-05",
+  "etapas": [
+    {
+      "etapa": "1 · detecção em releitura",
+      "trace": "b04a2704-61aa-44f0-9f86-91aaa80333ec",
+      "alerta": "ressalva com passagem recuperada"
+    },
+    {
+      "etapa": "2 · exemplo fictício",
+      "score": 0,
+      "simulado": true,
+      "comentario": "O texto informa que falta evidência, mas apresenta uma citação incompleta. Confira a transcrição."
+    },
+    {
+      "etapa": "3 · revisão documental",
+      "acao": "Comparar trecho e fonte com a referência já curada.",
+      "referencia": "Transcrever somente «do valor total das remunerações, proventos e pensões dos segurados vinculados ao RPPS/DF relativo ao exercício financeiro anterior» com referência ao art. 48 da LC 932/2017 do DF."
+    },
+    {
+      "etapa": "4 · conjunto de regressão",
+      "acao": "DS-05 já existente e reutilizado",
+      "inclusoes": 0
+    },
+    {
+      "etapa": "5 · correção e reteste arquivado",
+      "acao": "Delimitar a base no artigo revalidado e manter a fonte.",
+      "trace": "096dba04-1317-4cb3-b85e-981b21c42013",
+      "resultado": "correção verificada"
+    }
+  ],
+  "limite": "Simulação retrospectiva. O comentário não originou o reteste e não é um parecer humano.",
+  "producao_comprovada": false
+}

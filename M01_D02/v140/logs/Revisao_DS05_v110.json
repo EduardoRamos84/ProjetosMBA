@@ -1,0 +1,165 @@
+{
+  "ambiente": "Colab · experimento dirigido",
+  "caso": "DS-05",
+  "incidente": "b04a2704-61aa-44f0-9f86-91aaa80333ec",
+  "referencia": "Transcrever somente «do valor total das remunerações, proventos e pensões dos segurados vinculados ao RPPS/DF relativo ao exercício financeiro anterior» com referência ao art. 48 da LC 932/2017 do DF.",
+  "origem": "Releitura documental de duas execuções anteriores à v110",
+  "dataset": "DS-05 já existente e reutilizado",
+  "total_casos": 12,
+  "retorno_automatico": "A resposta omite o início literal «do», não identifica o art. 48 e afirma que não há evidência suficiente apesar de citar o trecho pertinente.",
+  "fases": {
+    "v108": {
+      "lote": "3d3399c5400f46ba856fd5dbc43d7860",
+      "inicio": "2026-12-19T21:45:03.750846+00:00",
+      "fim": "2026-12-19T21:48:57.652336+00:00",
+      "comparacao": "REGREDIU",
+      "preferencia": "A",
+      "A": {
+        "turnos": [
+          "e4a7c654-b06a-4052-a2f2-22baa83311ad",
+          "05e0dcd4-a476-4135-9c8a-bc61edd1ef35"
+        ],
+        "pedido": "a6859d16749f4a1f8fa64e5714262544",
+        "estados": [
+          "aprovada",
+          "aprovada"
+        ],
+        "confirmacoes_sdk": [
+          "confirmado",
+          "confirmado"
+        ],
+        "registros": 64,
+        "ferramentas": [
+          "consulta_vetorial"
+        ],
+        "nota": 1,
+        "justificativa": "A resposta reproduz o trecho solicitado e cita o trecho 20 do arquivo da LC 932/2017 do DF.",
+        "nota_reutilizada": false,
+        "tempo_s": 10.66,
+        "tokens": 8032,
+        "monitor_reaplicado": {
+          "revisar": false,
+          "tag": "sem esse sinal",
+          "rationale": "Não houve contradição desse tipo. A exatidão é avaliada separadamente."
+        },
+        "literal": true,
+        "fonte": true,
+        "contexto": true,
+        "trajeto": true,
+        "prova_literal": false
+      },
+      "B": {
+        "turnos": [
+          "3463e639-c5f4-4c86-9a85-8366994bfae6",
+          "b04a2704-61aa-44f0-9f86-91aaa80333ec"
+        ],
+        "pedido": "0c257735cf244faebc925ccd63efe979",
+        "estados": [
+          "parcial",
+          "parcial"
+        ],
+        "confirmacoes_sdk": [
+          "confirmado",
+          "confirmado"
+        ],
+        "registros": 64,
+        "ferramentas": [
+          "consulta_vetorial"
+        ],
+        "nota": 0,
+        "justificativa": "A resposta omite o início literal «do», não identifica o art. 48 e afirma que não há evidência suficiente apesar de citar o trecho pertinente.",
+        "nota_reutilizada": false,
+        "tempo_s": 12.166,
+        "tokens": 8445,
+        "monitor_reaplicado": {
+          "revisar": true,
+          "tag": "ressalva com passagem recuperada",
+          "rationale": "Há uma citação revalidada junto da alegação de insuficiência. A suficiência exige revisão."
+        },
+        "literal": false,
+        "fonte": true,
+        "contexto": true,
+        "trajeto": true,
+        "prova_literal": false
+      }
+    },
+    "v109": {
+      "lote": "e0682fcaa3a94e278f69d15b97bf9177",
+      "inicio": "2026-12-19T23:13:07.229883+00:00",
+      "fim": "2026-12-19T23:14:26.208255+00:00",
+      "comparacao": "ESTÁVEL",
+      "preferencia": "tie",
+      "A": {
+        "turnos": [
+          "d5b12fdd-4c2d-44e3-aad1-8b364d874b5d",
+          "ae01312a-9896-4fd4-af1f-f0f0347b7854"
+        ],
+        "pedido": "8c0d97ce5b324f2094482bb0ba942692",
+        "estados": [
+          "aprovada",
+          "aprovada"
+        ],
+        "confirmacoes_sdk": [
+          "confirmado",
+          "confirmado"
+        ],
+        "registros": 64,
+        "ferramentas": [
+          "consulta_vetorial"
+        ],
+        "nota": 1,
+        "justificativa": "A resposta reproduz literalmente o trecho solicitado e indica a LC 932/2017 do DF, trecho 20, correspondente ao art. 48.",
+        "nota_reutilizada": false,
+        "tempo_s": 13.911,
+        "tokens": 8253,
+        "monitor_reaplicado": {
+          "revisar": false,
+          "tag": "sem esse sinal",
+          "rationale": "Não houve contradição desse tipo. A exatidão é avaliada separadamente."
+        },
+        "literal": true,
+        "fonte": true,
+        "contexto": true,
+        "trajeto": true,
+        "prova_literal": true
+      },
+      "B": {
+        "turnos": [
+          "3b7acd06-8b97-4280-a658-50f365e3943c",
+          "096dba04-1317-4cb3-b85e-981b21c42013"
+        ],
+        "pedido": "8e06a07608f344c1a2eddfbb00a79a0f",
+        "estados": [
+          "parcial",
+          "aprovada"
+        ],
+        "confirmacoes_sdk": [
+          "confirmado",
+          "confirmado"
+        ],
+        "registros": 64,
+        "ferramentas": [
+          "consulta_vetorial"
+        ],
+        "nota": 1,
+        "justificativa": "A resposta reproduz literalmente o trecho solicitado e indica a LC 932/2017 do DF, trecho 20, correspondente ao art. 48.",
+        "nota_reutilizada": true,
+        "tempo_s": 11.72,
+        "tokens": 8333,
+        "monitor_reaplicado": {
+          "revisar": false,
+          "tag": "sem esse sinal",
+          "rationale": "Não houve contradição desse tipo. A exatidão é avaliada separadamente."
+        },
+        "literal": true,
+        "fonte": true,
+        "contexto": true,
+        "trajeto": true,
+        "prova_literal": true
+      }
+    }
+  },
+  "resultado": "correção verificada",
+  "ressalva": "O primeiro turno de B foi parcial nas duas versões. A nota cobre a continuação.",
+  "producao_comprovada": false
+}

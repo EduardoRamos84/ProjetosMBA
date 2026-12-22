@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.exemplo
+.streamlit/secrets.toml
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+.ipynb_checkpoints/
+consulta_rpps*.json
+dados/cadprev/2026-11-06/2[345]-*.csv
+.DS_Store
+Thumbs.db

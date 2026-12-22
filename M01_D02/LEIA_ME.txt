@@ -1,0 +1,39 @@
+AGENTE PREVIDENCIÁRIO  |  M01.D02  |  EDUARDO ANDRADE RAMOS
+Instituto Infnet · Arquiteturas Multiagentes com LangGraph · 26E4_3
+
+PARA AVALIAR
+
+1. O relatório técnico está em documentacao. A análise comparativa e o E3
+   estão em evidencias. Abra o E3 para consultar os testes, registros do
+   LangSmith, dados de avaliação e resultados dos dois notebooks.
+2. Em principal e auxiliar há dois notebooks com o mesmo nome. O principal
+   apresenta a solução e o auxiliar reúne as validações. Mantenha as pastas
+   separadas e preserve a pasta v140 com as referências originais.
+3. Antes de executar os notebooks, leia os dois guias de documentacao e
+   use uma cópia pessoal completa. O README.md detalha os caminhos no Colab.
+
+PARA EXPERIMENTAR NO WINDOWS
+
+1. Baixe M01_D02_Streamlit.zip do Drive ou o ZIP do GitHub. Extraia tudo
+   para uma pasta curta e particular. Não abra o aplicativo dentro do ZIP.
+2. Com Python 3.12 de 64 bits instalado, abra INICIAR_STREAMLIT.bat.
+   A primeira instalação usa internet. Deixe a janela do terminal aberta.
+3. Acesse http://127.0.0.1:8501 se o navegador não abrir sozinho.
+   Em Consulta local, experimente as perguntas abaixo na mesma conversa.
+
+   Qual o regime previdenciário de Piracicaba/SP?
+   E a contribuição patronal em 2026?
+   E a dos servidores ativos?
+   Qual a taxa de administração do DF no DRAA de 2026?
+
+4. Em Laboratório, execute a aprovação e o veto. Os dois cenários usam o
+   grafo do Bloco 40 com dados e respostas de modelo simulados.
+5. Para sair, pressione Ctrl+C no terminal. Se a porta já estiver em uso,
+   encerre sua execução anterior ou use o procedimento manual do README.
+
+Os dois modos acima dispensam chaves. Agente v140 · APIs requer serviços
+configurados e pode gerar cobrança. Use as instruções do README. Nunca
+grave chaves em uma pasta compartilhada.
+
+A interface Streamlit foi adicionada após o congelamento. O histórico de
+avaliação e as evidências da v140 estão preservados em separado.

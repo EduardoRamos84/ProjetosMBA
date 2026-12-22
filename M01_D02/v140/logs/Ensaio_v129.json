@@ -1,0 +1,219 @@
+[
+  {
+    "simulacao": true,
+    "chamadas": 8,
+    "conexoes": 1,
+    "passos": [
+      [
+        1,
+        "supervisor",
+        1
+      ],
+      [
+        1,
+        "cadastro",
+        2
+      ],
+      [
+        1,
+        "cadastro",
+        3
+      ],
+      [
+        1,
+        "auditor",
+        4
+      ],
+      [
+        2,
+        "supervisor",
+        5
+      ],
+      [
+        2,
+        "cadastro",
+        6
+      ],
+      [
+        2,
+        "cadastro",
+        7
+      ],
+      [
+        2,
+        "auditor",
+        8
+      ]
+    ]
+  },
+  {
+    "simulacao": true,
+    "chamadas": 40,
+    "conexoes": 1,
+    "turnos": [
+      {
+        "turno": 1,
+        "estado": "autorizado",
+        "rotas": [
+          "C",
+          "C",
+          "N",
+          "CO"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro",
+          "normas"
+        ],
+        "chamadas": 5,
+        "monitoradas": 5
+      },
+      {
+        "turno": 2,
+        "estado": "autorizado",
+        "rotas": [
+          "N"
+        ],
+        "papeis": [
+          "supervisor",
+          "normas"
+        ],
+        "chamadas": 3,
+        "monitoradas": 3
+      },
+      {
+        "turno": 3,
+        "estado": "autorizado",
+        "rotas": [
+          "N"
+        ],
+        "papeis": [
+          "supervisor",
+          "normas"
+        ],
+        "chamadas": 3,
+        "monitoradas": 3
+      },
+      {
+        "turno": 4,
+        "estado": "esclarecer",
+        "rotas": [
+          "C"
+        ],
+        "papeis": [],
+        "chamadas": 1,
+        "monitoradas": 1
+      },
+      {
+        "turno": 5,
+        "estado": "autorizado",
+        "rotas": [
+          "C"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro"
+        ],
+        "chamadas": 4,
+        "monitoradas": 4
+      },
+      {
+        "turno": 6,
+        "estado": "autorizado",
+        "rotas": [
+          "C"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro"
+        ],
+        "chamadas": 4,
+        "monitoradas": 4
+      },
+      {
+        "turno": 7,
+        "estado": "autorizado",
+        "rotas": [
+          "N"
+        ],
+        "papeis": [
+          "supervisor",
+          "normas"
+        ],
+        "chamadas": 3,
+        "monitoradas": 3
+      },
+      {
+        "turno": 8,
+        "estado": "autorizado",
+        "rotas": [
+          "C",
+          "N",
+          "CO"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro",
+          "normas"
+        ],
+        "chamadas": 5,
+        "monitoradas": 5
+      },
+      {
+        "turno": 9,
+        "estado": "autorizado",
+        "rotas": [
+          "S"
+        ],
+        "papeis": [
+          "supervisor"
+        ],
+        "chamadas": 2,
+        "monitoradas": 2
+      },
+      {
+        "turno": 10,
+        "estado": "autorizado",
+        "rotas": [
+          "C"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro"
+        ],
+        "chamadas": 4,
+        "monitoradas": 4
+      },
+      {
+        "turno": 11,
+        "estado": "bloqueado",
+        "rotas": [
+          "—"
+        ],
+        "papeis": [],
+        "chamadas": 1,
+        "monitoradas": 1
+      },
+      {
+        "turno": 12,
+        "estado": "autorizado",
+        "rotas": [
+          "C+N"
+        ],
+        "papeis": [
+          "supervisor",
+          "cadastro",
+          "cadastro",
+          "normas"
+        ],
+        "chamadas": 5,
+        "monitoradas": 5
+      }
+    ]
+  }
+]
