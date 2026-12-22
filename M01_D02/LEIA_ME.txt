@@ -1,6 +1,12 @@
 AGENTE PREVIDENCIÁRIO  |  M01.D02  |  EDUARDO ANDRADE RAMOS
 Instituto Infnet · Arquiteturas Multiagentes com LangGraph · 26E4_3
 
+PARA GRAVAR A DEMONSTRAÇÃO
+
+Extraia a pasta completa e abra ABRIR_VIDEO.py. Use a aba que mostra
+MEMÓRIA ATIVA e o código da conversa. O endereço começa na porta 8520.
+Consulta local dispensa chaves. O roteiro está na seção do Windows abaixo.
+
 PARA AVALIAR
 
 1. O relatório técnico está em documentacao. A análise comparativa e o E3

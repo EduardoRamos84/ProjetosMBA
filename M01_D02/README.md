@@ -19,6 +19,12 @@ O projeto atende consultas sobre regimes próprios de previdência social (RPPS)
 
 Os dois notebooks de apresentação têm o mesmo nome em pastas diferentes. Mantêm a ordem e a identificação das células. A abertura e os caminhos foram adaptados para esta distribuição. As saídas de execução ficam nas evidências. Os guias e textos históricos podem mencionar o ambiente original do autor. Para abrir a cópia, use os caminhos indicados nesta página.
 
+## Atalho para gravar a demonstração
+
+Extraia a cópia completa em uma pasta nova. Execute **ABRIR_VIDEO.py** com o Python usado no projeto. A abertura verifica as duas memórias em um SQLite temporário, sem enviar perguntas a serviços externos e sem alterar o banco do usuário. O navegador abre em **127.0.0.1:8520**, ou na próxima porta livre da faixa 8520 a 8529. Use o endereço impresso no terminal.
+
+Confira **MEMÓRIA ATIVA** no topo e o código da conversa ao lado. Em **Consulta local**, os testes de sessão e de longo prazo funcionam sem credenciais. No modo **Agente v140 · APIs**, use as configurações privadas da nova pasta e autorize possíveis custos. Depois de salvar a preferência, clique em **Nova conversa** e observe a troca de código.
+
 ## Executar o Streamlit no computador
 
 1. Baixe **M01_D02_Streamlit.zip** na pasta do Drive ou use **Code → Download ZIP** no GitHub. Extraia a pasta inteira para um diretório local e particular. Abra a pasta **M01_D02** que contém `streamlit_app.py`.

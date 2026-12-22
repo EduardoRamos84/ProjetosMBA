@@ -10,8 +10,8 @@ import venv
 RAIZ = Path(__file__).resolve().parent
 
 
-def porta_disponivel():
-    for porta in range(8501,8511):
+def porta_disponivel(inicio=8501):
+    for porta in range(inicio,inicio+10):
         with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as teste:
             if hasattr(socket,'SO_EXCLUSIVEADDRUSE'):
                 teste.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
@@ -20,10 +20,10 @@ def porta_disponivel():
             except OSError:
                 continue
             return porta
-    raise OSError("As portas locais de 8501 a 8510 estão ocupadas. Encerre uma instância anterior.")
+    raise OSError(f"As portas locais de {inicio} a {inicio+9} estão ocupadas. Encerre uma instância anterior.")
 
 
-def main():
+def main(porta_inicial=8501,verificar_memoria=False):
     if sys.version_info[:2] not in ((3,12),(3,13)):
         print("Para usar o iniciador, instale o Python 3.12 de 64 bits.")
         return 2
@@ -54,14 +54,17 @@ def main():
         subprocess.run([str(py), "-m", "pip", "check"], check=True)
         marca.write_text(resumo, encoding="ascii")
     subprocess.run([str(py), "-B", "preparar_base.py"], check=True)
-    porta=porta_disponivel()
-    if porta!=8501:
-        print("A porta 8501 já está ocupada. Use a nova página abaixo.",flush=True)
+    if verificar_memoria:
+        subprocess.run([str(py),"-B",str(RAIZ/"ABRIR_VIDEO.py"),"--conferir"],check=True)
+        print("Abra a página que exibe MEMÓRIA ATIVA.", flush=True)
+    porta=porta_disponivel(porta_inicial)
+    if porta!=porta_inicial:
+        print(f"A porta {porta_inicial} já está ocupada. Use a nova página abaixo.",flush=True)
     print(f"Abra http://127.0.0.1:{porta} no navegador se ele não abrir sozinho.", flush=True)
     print("Para encerrar, pressione Ctrl+C nesta janela.", flush=True)
     return subprocess.call([str(py),"-B","-m","streamlit","run","streamlit_app.py",
         "--server.address=127.0.0.1", f"--server.port={porta}","--server.headless=false",
-        "--browser.serverAddress=127.0.0.1","--browser.gatherUsageStats=false"])
+        "--browser.serverAddress=127.0.0.1",f"--browser.serverPort={porta}","--browser.gatherUsageStats=false"])
 
 
 if __name__ == "__main__":

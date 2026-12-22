@@ -11,7 +11,7 @@ import streamlit as st
 RAIZ=Path(__file__).resolve().parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0,str(RAIZ))
-st.set_page_config(page_title="Agente Previdenciário · RPPS",page_icon="🏛️",
+st.set_page_config(page_title="Memória ativa · Agente Previdenciário",page_icon="🏛️",
                    layout="wide",initial_sidebar_state="expanded")
 from agente import Conversa, laboratorio, OBRIGATORIAS
 from configuracao import diagnosticar
@@ -315,7 +315,16 @@ with st.sidebar:
             st.download_button(titulo,p.read_bytes(),file_name=p.name,width="stretch")
     st.caption("Eduardo Andrade Ramos  \nArquiteturas Multiagentes com LangGraph")
 
-st.markdown('<div class="eyebrow">RPPS &nbsp; / &nbsp; AGENTE PREVIDENCIÁRIO</div>',unsafe_allow_html=True)
+if modo!='Laboratório':
+    codigo=escape(sessao.nome[3:9].upper())
+    destaque=escape(mem.resumo(sessao.memoria) or "Sem ente nesta conversa")
+    st.markdown('<div translate="no" style="display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;margin-bottom:.3rem">'
+                '<span class="pill" style="letter-spacing:.05em">MEMÓRIA ATIVA</span>'
+                '<span style="font-size:.88rem;color:#345164;font-weight:600">Conversa '+codigo+'</span>'
+                '<span style="font-size:.88rem;color:#45616b;overflow-wrap:anywhere">'+destaque+'</span></div>',
+                unsafe_allow_html=True)
+else:
+    st.markdown('<div class="eyebrow">RPPS &nbsp; / &nbsp; AGENTE PREVIDENCIÁRIO</div>',unsafe_allow_html=True)
 if modo=='Laboratório':
     st.title("Auditoria de uma resposta")
     st.write("Execute o grafo do Bloco 40 com os cenários de validação da v140. A norma, a pergunta e as respostas dos modelos são fictícias. A decisão de publicação passa pelo Supervisor.")
