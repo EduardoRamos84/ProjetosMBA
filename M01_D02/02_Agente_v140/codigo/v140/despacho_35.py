@@ -90,9 +90,14 @@ class Router35:
             if self.ns.get("BLOCO_ORIGEM") in (37,38,40):
                 from .fidelidade_37 import Plano37, ANCORAGEM, ancorar
                 esquema,regra=Plano37,INSTRUCAO+ANCORAGEM
+            revisao=(self.ns.get("BLOCO_ORIGEM")==40 and g.get("entrada",{}).get("acao")=="permitir"
+                     and not g.get("bloqueio") and not g.get("destino_humano"))
+            if revisao:
+                from .revisao_triagem import ORIENTACAO
+                regra+=ORIENTACAO
             modelo=self.ns["triage_llm"](esquema)
             from .watchdog_38 import extrair
-            resposta=extrair("router",modelo,esquema,[SystemMessage(content=regra),mensagens(self.ns,state,triagem=True)],config)
+            resposta=extrair("router",modelo,esquema,[SystemMessage(content=regra),mensagens(self.ns,state,triagem=True)],config,revisao=revisao)
             if esquema is not Plano35:
                 ancorar(g,resposta)
             plano=resposta.model_dump(include={"intents","pendencia"})

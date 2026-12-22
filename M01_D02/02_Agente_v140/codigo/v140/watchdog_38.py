@@ -164,11 +164,14 @@ class Supervisor38:
                 tarifa=self.op["tarifas"].get("normativo" if e["papel"]=="normas" else "demais")
                 if tarifa and None not in (contador.entrada,contador.saida):
                     e["usd"]=(tarifa[0]*contador.entrada+tarifa[1]*contador.saida)/1e6
-    def modelo(self,papel,cliente,esquema,mensagens,config,adaptar=True):
+    def modelo(self,papel,cliente,esquema,mensagens,config,adaptar=True,*,revisao=False):
+        reparo = ''
         anterior=""
         grupo=None
         for i in range(self.op["tentativas"] if adaptar else 1):
             entrada=mutar(mensagens,esquema,i,anterior)
+            if reparo:
+                entrada[0] = entrada[0].model_copy(update={"content":entrada[0].text+"\n"+reparo})
             medidor=Consumo()
             cfg=merge_configs(config or {},dict(callbacks=[medidor]))
             if config and config.get("run_name"):cfg["run_name"]=config["run_name"]
@@ -185,6 +188,17 @@ class Supervisor38:
                 return validado
             except (OutputParserException,ValidationError) as erro:
                 anterior=e["resultado"]=tipo(erro)
+                if revisao and papel=="router":
+                    from .revisao_triagem import diagnosticar
+                    erros, instrucao = diagnosticar(erro, esquema)
+                    if erros:e["validacao_40"]=erros
+                    # Uma única reclassificação. O mesmo orçamento, prazo e matriz continuam valendo.
+                    if reparo:raise
+                    if (i==0 and adaptar and anterior=="invariante" and instrucao
+                            and self.op["tentativas"]>1 and self.extras<self.op["extras"]):
+                        e["reclassificacao_40"]=True
+                        reparo=instrucao
+                        continue
                 if anterior not in ("formato_invalido","estrutura_invalida") or not adaptar or i+1>=self.op["tentativas"]:raise
     def relatorio(self):
         with self.lock:
@@ -200,9 +214,9 @@ def escopo(opcoes=None,turno=240,suspenso=lambda:False):
         s.encerrado=True
         ATUAL.reset(token)
 
-def extrair(papel,cliente,esquema,mensagens,config):
+def extrair(papel,cliente,esquema,mensagens,config,*,revisao=False):
     s=ATUAL.get()
-    if s:return s.modelo(papel,cliente,esquema,mensagens,config)
+    if s:return s.modelo(papel,cliente,esquema,mensagens,config,revisao=revisao)
     return esquema.model_validate(cliente.invoke(mensagens,config=config))
 
 def ler(chamada,invocar,origem=None):
@@ -237,7 +251,7 @@ def metricas(eventos):
     total=len(tempos)
     vencidos=sum(x['resultado']=="prazo_esgotado" for x in eventos)
     extras=[x for x in eventos if x['tentativa']>1]
-    falhas={x['operacao'] for x in eventos if x['tentativa']==1 and x['resultado'] in ("estrutura_invalida","formato_invalido")}
+    falhas={x['operacao'] for x in eventos if x['tentativa']==1 and (x['resultado'] in ("estrutura_invalida","formato_invalido") or x.get("reclassificacao_40"))}
     recuperadas={x['operacao'] for x in extras if x['resultado']=="ok"} & falhas
     reservas=[x for x in eventos if x.get("contingencia_de")]
     def soma(k):

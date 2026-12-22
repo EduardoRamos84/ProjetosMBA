@@ -91,7 +91,7 @@ def origens_regime(m,refs,t):
     return diretas if len(diretas)==1 else []
 
 
-def regime_literal(state,item):
+def regime_literal(state,item,*,rotina=False):
     """Distinguir identificação municipal de informação do regime no retorno da API."""
     from . import conciliacao_131 as cc
     from .supervisao import ler_resposta
@@ -100,12 +100,27 @@ def regime_literal(state,item):
     if (g.get("bloqueio") or g.get("esclarecimento_35") or g.get("entrada",{}).get("acao")!="permitir"
         or (state.get("correcao_21") or {}).get("ativa")):return
     if any(v for k,v in item.items() if k not in {"action","resource","filter_topic","filter_entity","filter_uf"}):return
-    if limpo(item.get("filter_topic")) not in ("regime","regime previdenciario"):return
+    temas=("regime","regime previdenciario")
+    if rotina:temas+=("regime cadastrado","regime previdenciario cadastrado")
+    if limpo(item.get("filter_topic")) not in temas:return
     nome,uf=cc.local(item)
-    if not nome or not uf:return
+    if not nome or (not uf and not rotina):return
     ms=state["messages"]
     atual=ms[max(i for i,m in enumerate(ms) if isinstance(m,cc.HumanMessage)):]
-    if not re.fullmatch(r"qual (?:e )?o regime(?: previdenciario)? (?:de |do |da )?(?:municipio de )?"
+    inicio=r"qual (?:e )?(?:o )?" if rotina else r"qual (?:e )?o "
+    sem_uf=not uf
+    if rotina:
+        from .autonomia_35 import vigentes, restrito
+        ancora=g.get("ancora_37") or {}
+        if (vigentes(state)!=[item] or restrito(atual[0],[item]) or g.get("destino_humano")
+                or ancora.get("risco")!="rotina" or ancora.get("proposicao")
+                or ancora.get("pedido")!=atual[0].id):return
+    if sem_uf:
+        # A resolução sem UF exige identificação inequívoca e a mesma chave na consulta seguinte.
+        ids_ente=[m for m in atual if isinstance(m,cc.ToolMessage) and m.name=="identificar_municipio"]
+        if len(ids_ente)!=1 or not local_valido(cc.meta(ids_ente[0]).get("ente")):return
+        uf=cc.meta(ids_ente[0])["ente"]["uf"]
+    if not re.fullmatch(inicio+r"regime(?: previdenciario)? (?:de |do |da )?(?:municipio de )?"
                         +re.escape(limpo(nome))+r"(?:/"+re.escape(limpo(uf))+r")?[?.]?",limpo(atual[0].text)):return
     lidas=[m for m in atual if isinstance(m,cc.ToolMessage)]
     if [m.name for m in lidas] not in ([cc.API],["identificar_municipio",cc.API]):return
@@ -119,7 +134,8 @@ def regime_literal(state,item):
             or any(a.get(k) for k in ("erro","sem_evidencia","retida_28","opcoes","aguarda_ente",
                 "so_pista","recorte_parcial","corte_do_documento_95","incidente_38"))):return
         b=c["args"]
-        if limpo(b.get("ente") or b.get("municipio"))!=limpo(nome) or b.get("uf")!=uf:return
+        if limpo(b.get("ente") or b.get("municipio"))!=limpo(nome):return
+        if b.get("uf")!=uf and not (sem_uf and m.name=="identificar_municipio" and not b.get("uf")):return
     if len({cc.meta(m)["ente"]["cnpj"] for m in lidas})!=1:return
     if b.get("tipo_consulta")!="regime" or b.get("data_referencia") or b.get("exercicio"):return
     obj=ler_resposta(m.text)
@@ -130,7 +146,8 @@ def regime_literal(state,item):
     refs=origens_regime(m,obj.fontes,obj.resposta)
     if not refs:return
     return cc.AIMessage(content=obj.model_copy(update=dict(fontes=refs)).model_dump_json(),
-                        response_metadata={"extrato_131":ids,"campo_138":"regime cadastrado"})
+                        response_metadata={"extrato_131":ids,"campo_138":"regime cadastrado",
+                            **({"memoria_turno_26":{"ente":e,"tema":"regime"}} if rotina else {})})
 
 
 def pendencia_cadastral(linha,ano):

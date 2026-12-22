@@ -147,6 +147,18 @@ def preparar_consulta_48(state, config):
         novo = None
         if custeio and not retomar:
             novo = extrato(state) if pedido else solicitar(state)
+            if pedido and novo is None:
+                from v140.historico_conversa import extrato_historico
+                novo=extrato_historico(state,pedido,consolidar_historicos_30)
+                from v140.autonomia_35 import vigentes
+                from v140.provas_138 import regime_literal
+                itens=vigentes(state)
+                if (novo is None and len(itens)==1 and itens[0]["action"] in ("consultar","identificar")
+                        and itens[0]["resource"]=="ente_federativo"):
+                    novo=regime_literal(state,itens[0],rotina=True)
+            if novo is None:
+                from v140.normas_conversa import planejar_rubricas
+                novo=planejar_rubricas(state, CATALOGO)
         if novo is None and not retomar and not pedido:
             if globals().get("BLOCO_ORIGEM") in (38,40):
                 from v140.evidencias_134 import primeiro_cadastro
@@ -273,6 +285,15 @@ def executar_leitura_48(state, dados, chave, config):
         origem=parcial.response_metadata.get("contingencia_38")
         if origem and leitura.status=="success" and isinstance(leitura.artifact,dict):
             leitura=leitura.model_copy(update={"artifact":{**leitura.artifact,"reserva_130":origem}})
+    if (globals().get("BLOCO_ORIGEM")==40 and chamada["name"]==API18
+            and (pedido.response_metadata.get("dirigida_95")=="historico" or
+                 (pedido.response_metadata.get("pedido_v18") or {}).get("modo") in ("historico","historico_unico"))):
+        from v140.historico_conversa import ampliar
+        ampliada=ampliar(chamada,leitura)
+        if ampliada:
+            # A evidência completa também passa pelo verificador do Bloco 21.
+            leitura=leitura.model_copy(update={"content":ampliada.model_dump_json(),
+                "artifact":{**leitura.artifact,"resumo_original_40":leitura.text}})
     retornos = {**dados["retornos_48"], chave: leitura}
     atualizacao = {"retornos_48": retornos, "repasse_48": "", "selecionada_48": ""}
     if len(retornos) == len(pedido.tool_calls):

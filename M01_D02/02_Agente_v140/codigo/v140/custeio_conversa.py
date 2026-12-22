@@ -49,6 +49,35 @@ def _grupo(texto):
     return grupos[0] if len(grupos) == 1 else ("vários" if grupos else None)
 
 
+_RECURSOS = {"dados_financeiros", "declaracao_previdenciaria"}
+
+
+def _ano_comprovado(mensagens, nome, uf, cnpj):
+    # Apenas o DRAA efetivamente lido e entregue no pedido imediatamente anterior.
+    if not mensagens or not isinstance(mensagens[-1], AIMessage) or mensagens[-1].tool_calls:
+        return
+    final = ler_resposta(mensagens[-1].text)
+    lidas = [m for m in mensagens if isinstance(m, ToolMessage)]
+    chamadas = [c for m in mensagens if isinstance(m, AIMessage) for c in m.tool_calls]
+    if not final or final.limitacoes or len(lidas) != 1 or len(chamadas) != 1:
+        return
+    m, c = lidas[0], chamadas[0]
+    a, b = meta(m), c["args"]
+    ano = b.get("exercicio")
+    e = a.get("ente")
+    if (c["name"] != API or m.name != API or m.status != "success" or not c["id"]
+            or m.tool_call_id != c["id"] or b.get("tipo_consulta") != "draa"
+            or not mesmo(e, nome, uf) or e.get("cnpj") != cnpj or b.get("uf") != uf
+            or limpo(b.get("ente")) != limpo(nome) or type(ano) is not int
+            or any(a.get(k) for k in ("opcoes", "faltam", "erro", "retida_28", "sem_evidencia"))
+            or (a.get("escopo_v18") or {}).get("ano", a.get("exercicio")) != ano):
+        return
+    corpo = ler_resposta(m.text)
+    if corpo and not corpo.limitacoes and any(f in corpo.fontes and f in final.fontes and
+            referencia_api(f, "DRAA_PLANO_CUSTEIO", cnpj, ano) for f in a.get("fontes", [])):
+        return str(ano)
+
+
 def escopo(state):
     """Confere a autorização, o turno de origem e o ano, inclusive após resposta parcial."""
     itens = vigentes(state)
@@ -62,7 +91,7 @@ def escopo(state):
                    or ancora.get("proposicao")):
         return
     i = itens[0]
-    if (i["action"] != "consultar" or i["resource"] != "declaracao_previdenciaria"
+    if (i["action"] != "consultar" or i["resource"] not in _RECURSOS
             or any(i.get(k) for k in ("tipo_calculo", "filter_law", "filter_article", "filter_plan"))
             or i.get("filter_regime") not in (None, "", "RPPS")
             or limpo(i.get("filter_sources")) not in ("", "cadprev", "draa", "draa cadprev")):
@@ -93,10 +122,17 @@ def escopo(state):
         cnpj = ente["cnpj"]
         anterior = msgs[pos[-2]].additional_kwargs.get("referencia_116") or {}
         if not anos:
-            if (anterior.get("recurso") != i["resource"] or anterior.get("uf") != uf
+            if (anterior.get("recurso") not in _RECURSOS or anterior.get("uf") != uf
                     or limpo(anterior.get("ente")) != limpo(nome)):
                 return
             previo = str(anterior.get("periodo") or "")
+            if anterior.get("recurso") != i["resource"]:
+                # Entre rótulos diferentes, exija uma pergunta anterior sobre contribuição.
+                tema_previo = limpo(msgs[pos[-2]].text)
+                if not re.search(r"\b(?:patronal|contribuic\w+|aliquotas?|draa)\b", tema_previo):
+                    return
+            if not previo:
+                previo = _ano_comprovado(msgs[pos[-2]:pos[-1]], nome, uf, cnpj)
             if ano and ano != previo:
                 return
             ano = previo
@@ -119,7 +155,7 @@ def escopo(state):
         return
     grupo = _grupo(resto)
     if grupo not in _GRUPOS or (grupo != "Ente" and not re.search(r"contribui|aliquota|percentual", resto)
-                     and anterior.get("recurso") != i["resource"]):
+                     and anterior.get("recurso") not in _RECURSOS):
         return
     tema = limpo(i.get("filter_topic"))
     if re.search(r"suplementar|vigencia|legislacao|aliquota historica|dipr|militar|taxa de administracao", tema):

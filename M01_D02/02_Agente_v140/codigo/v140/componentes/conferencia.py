@@ -465,6 +465,15 @@ def conferir_resposta_21(state):
     candidata = state["candidata_21"]
     if globals().get("BLOCO_ORIGEM") == 40:
         from v140.custeio_conversa import recuperar
+        atuais = turno(state["messages"])
+        pesquisas = [m.response_metadata for m in atuais if isinstance(m, AIMessage) and m.tool_calls]
+        grupos = list(dict.fromkeys(p["rubrica_40"] for p in pesquisas if p.get("rubrica_40")))
+        if grupos:
+            a["rubricas_40"] = grupos
+        if (any(p.get("catalogo_ausente_40") for p in pesquisas) or any(
+                isinstance(m, ToolMessage) and isinstance(m.artifact,dict)
+                and m.artifact.get("catalogo_ausente_40") for m in atuais)):
+            a["catalogo_ausente_40"] = True
         recusa = candidata.response_metadata.get("referencia_recusada")
         if recusa:
             a["referencia_recusada_40"] = recusa

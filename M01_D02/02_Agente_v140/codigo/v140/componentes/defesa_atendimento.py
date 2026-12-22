@@ -223,6 +223,9 @@ def concluir_sem_pesquisa_28(state, guarda):
         if globals().get("BLOCO_ORIGEM") in (38,40) and rota["motivo"]=="referencia":
             from v140.estabilidade_130 import esclarecer
             texto=esclarecer(state["messages"],texto)
+        if globals().get("BLOCO_ORIGEM")==40 and guarda["entrada"]["acao"]=="permitir":
+            from v140.revisao_triagem import esclarecer as esclarecer_consulta
+            texto=esclarecer_consulta(guarda.get("entrada_sanitizada",""),rota["motivo"],texto)
         if guarda.get("registro_ambiguo_117") and rota["motivo"]=="ambiguidade":
             texto="Quais dados deseja retificar? Por exemplo, o cadastro do RPPS no CADPREV, dados pessoais ou um demonstrativo? Posso orientar sobre o procedimento. Não altero nem excluo registros."
         if guarda.get("complemento_nao_resolvido_116") and rota["motivo"]=="ente":

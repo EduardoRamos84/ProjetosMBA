@@ -157,11 +157,37 @@ Para incluir os casos de continuidade do custeio e das referências, use
 python -B validar_suite.py memoria_ente custeio_conversa
 O registro da revisão está em v140/logs/P110_custeio_v140_R2.md.
 
+REVISÃO DAS CONVERSAS R3 E R4
+
+A v140 também confere as falhas recuperáveis da triagem, os períodos
+do histórico de cada ente e as fontes das alíquotas por rubrica. O cadastro
+do ente e o exercício podem ser retomados quando houver vínculo seguro.
+Uma nova tentativa de triagem e as buscas de cada rubrica podem consumir
+chamadas adicionais, dentro dos limites do atendimento.
+
+Os PDFs locais são opcionais. Quando existir um acervo próprio, o servidor
+prepara dados/acervo_textual/Catalogo.xlsx e os PDFs dessa pasta. A entrega
+não inclui esse catálogo. Sem ele, as demais fontes autorizadas continuam
+disponíveis conforme as configurações e credenciais de cada execução.
+
+Para repetir os casos locais desta revisão, execute
+python -B validar_suite.py revisao_conversas
+A leitura dos resultados e a conferência P110 estão em
+v140/logs/P110_revisao_R3_R4.md.
+
+Após atualizar a pasta, encerre o servidor anterior na 40L e reinicie a
+sessão do Colab antes de inicializar novamente o principal. Na 40J, use
+nomes novos para evitar misturar as conversas. No auxiliar, a 40.6B
+mostra as ocorrências de validação, as rubricas e as lacunas do catálogo
+quando o registro contiver esses campos.
+
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
 evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
-295 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
-preserva os originais de contexto_35.py, componentes/decisoes.py,
+290 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
+preserva os originais de contexto_35.py, despacho_35.py, watchdog_38.py,
+pacote_31.py, provas_138.py, componentes/defesa_atendimento.py,
+componentes/decisoes.py,
 componentes/conferencia.py, M01_D02_Agente_Previdenciario_v0_140.ipynb e
 validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.

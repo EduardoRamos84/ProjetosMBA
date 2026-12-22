@@ -57,6 +57,15 @@ def preparar(destino):
         for arq in (BASE.parent/modulo).rglob("*.py"):
             copiar(arq,arq.relative_to(BASE.parent))
     copiar(BASE.parent/"dados/acervo_faiss_nacional.json","dados/acervo_faiss_nacional.json")
+    # O acervo é opcional. Exclusivamente o catálogo do projeto e PDFs sob a mesma raiz.
+    acervo=BASE.parent/"dados/acervo_textual"
+    catalogo=acervo/"Catalogo.xlsx"
+    if (catalogo.is_file() and not acervo.is_symlink() and not catalogo.is_symlink()
+            and acervo.resolve().is_relative_to(BASE.parent.resolve())):
+        for arquivo in acervo.rglob("*"):
+            if (arquivo.is_file() and not arquivo.is_symlink() and arquivo.resolve().is_relative_to(acervo.resolve())
+                    and (arquivo==catalogo or arquivo.suffix.lower()==".pdf")):
+                copiar(arquivo,arquivo.relative_to(BASE.parent))
     for pasta in ("compartilhado","v140"):
         (raiz/pasta/"__init__.py").touch(exist_ok=True)
     (raiz/".env").touch(mode=0o600,exist_ok=False)

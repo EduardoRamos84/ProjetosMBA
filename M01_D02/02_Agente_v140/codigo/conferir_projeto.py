@@ -10,11 +10,20 @@ AGENTE = ROOT.parent
 EVIDENCIAS = ROOT / "evidencias"
 ORIGINAIS = "evidencias/originais_memoria_v140.zip"
 REVISADOS = {
+    "v140/watchdog_38.py",
+    "v140/despacho_35.py",
+    "v140/pacote_31.py",
+    "v140/provas_138.py",
+    "v140/componentes/defesa_atendimento.py",
     "v140/componentes/conferencia.py", "v140/contexto_35.py", "v140/componentes/decisoes.py",
     "v140/M01_D02_Agente_Previdenciario_v0_140.ipynb",
     "v140/validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb",
 }
 ATIVOS = REVISADOS | {
+    "v140/historico_conversa.py",
+    "v140/normas_conversa.py",
+    "v140/revisao_triagem.py",
+    "v140/validacao/verificar_revisao_conversas.py",
     "compartilhado/ferramentas/identificacao_municipio/identificar_municipio.py",
     "v140/custeio_conversa.py", "v140/validacao/verificar_custeio_conversa.py",
     "v140/validacao/verificar_memoria_ente.py",
