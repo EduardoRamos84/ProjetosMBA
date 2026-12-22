@@ -23,7 +23,9 @@ Os dois notebooks de apresentação têm o mesmo nome em pastas diferentes. Mant
 
 1. Baixe **M01_D02_Streamlit.zip** na pasta do Drive ou use **Code → Download ZIP** no GitHub. Extraia a pasta inteira para um diretório local e particular. Abra a pasta **M01_D02** que contém `streamlit_app.py`.
 2. Use Python 3.12 de 64 bits. No Windows, clique duas vezes em **INICIAR_STREAMLIT.bat**. No Linux ou macOS, abra o terminal nessa pasta e rode `sh iniciar_streamlit.sh`. A primeira execução precisa de internet, espaço para as bibliotecas e permissão de escrita. O iniciador cria um ambiente Python separado na pasta de dados do usuário.
-3. Mantenha o terminal aberto e use [a página local](http://127.0.0.1:8501). Para encerrar, pressione **Ctrl+C**. Cada nova conversa limpa o histórico em uso. Baixe uma cópia do diálogo pelo menu lateral antes de trocar de modo, se desejar preservá-lo.
+3. Mantenha o terminal aberto e use o endereço indicado na janela. Por padrão é [a página local](http://127.0.0.1:8501). Se a porta estiver ocupada, o iniciador procura outra porta até 8510. Para encerrar, pressione **Ctrl+C**. Cada nova conversa limpa o histórico em uso. Baixe uma cópia do diálogo pelo menu lateral antes de trocar de modo, se desejar preservá-lo.
+
+Se o arquivo do Windows não abrir, execute **iniciar.py** com Python 3.12 ou 3.13. Ambos os caminhos usam o mesmo iniciador. Se necessário, abra a pasta do projeto no Explorador, digite `cmd` na barra de endereços e pressione Enter. Na janela que se abrir, execute `INICIAR_STREAMLIT.bat`. A saída ficará disponível para leitura.
 
 ### O que cada modo executa
 
@@ -47,7 +49,12 @@ Em uma cópia particular fora do Drive compartilhado, defina as variáveis de am
 | `SUPABASE_URL` e `SUPABASE_PUBLISHABLE_KEY` | Acesso a uma base PGVector autorizada e populada, com a tabela e a função de consulta compatíveis com [o esquema do projeto](v140/supabase_30.sql). |
 | `BRAVE_SEARCH_API_KEY` e `TAVILY_API_KEY` | Busca na Web, conforme a ferramenta habilitada. Opcionais. |
 
-Selecione **Agente v140 · APIs**, escolha o perfil, informe o responsável pela revisão e só então marque **Autorizo consultas com possível cobrança**. O envio de uma pergunta pode acionar várias chamadas e encaminhar texto a serviços externos. Evite dados pessoais. Verifique os acessos e os custos da sua conta antes de usar. O rastreamento remoto no LangSmith permanece desligado na interface. A aplicação não distribui credenciais, a base privada do Supabase nem o índice nacional completo.
+1. Selecione **Agente v140 · APIs**. Confira a pasta em **Diagnóstico do .env**. Se houver mais de uma cópia do projeto, vale a pasta que o programa mostra. O botão **Reler .env** atualiza a leitura e desmarca a autorização. O diagnóstico não mostra as chaves.
+2. Em cada linha use `NOME=valor`. Salve como texto UTF-8. Também há suporte a arquivos do Windows em UTF-8 com BOM, UTF-16 e Windows-1252. A busca considera, em ordem, `.env`, `.env.txt`, `env` e `env.txt`. O arquivo `.env.exemplo` é apenas o modelo. As variáveis do processo prevalecem por padrão. Em caso de conflito é possível preferir o arquivo. Para o Supabase, use a URL HTTPS do projeto e a chave publicável com prefixo `sb_publishable_`.
+3. Para ajustar um campo sem alterar o arquivo, abra **Preencher ou corrigir apenas nesta sessão**. Os valores informados têm prioridade até você esquecê-los ou sair do modo. O aplicativo não grava esses valores no projeto.
+4. Selecione o perfil, informe seu nome em **Responsável pela revisão** na barra lateral e pressione Enter. No painel principal, marque **Autorizo consultas com possível cobrança** somente quando quiser usar os serviços. O diagnóstico verifica a presença e o formato dos dados sem testar o acesso remoto.
+
+O envio de uma pergunta pode acionar várias chamadas e encaminhar texto a serviços externos. Evite dados pessoais. Verifique os acessos e os custos da sua conta antes de usar. O rastreamento remoto no LangSmith permanece desligado na interface. A aplicação não distribui credenciais, a base privada do Supabase nem o índice nacional completo.
 
 ### Execução manual e conferência
 
@@ -65,11 +72,12 @@ Os testes a seguir usam o ambiente da interface. Não exigem chamadas pagas.
 
 ```bash
 python -B -m testes.testar_interface
+python -B -m testes.testar_configuracao
 python -B -m testes.testar_grafo
 python -B -m testes.testar_servidor
 ```
 
-O primeiro interage com a interface, o segundo executa dois turnos com modelos simulados e o terceiro sobe um servidor local em uma porta temporária. Para executar a demonstração acadêmica original, use um **ambiente separado** com `python -m pip install -r requisitos_locais.txt` e depois `python -B demonstrar_sem_chaves.py`. Esse roteiro usa o servidor de desenvolvimento do LangGraph e lê os registros de incidentes diretamente do E3.
+Os testes verificam a interface, o carregamento de credenciais fictícias, dois turnos com modelos simulados e um servidor local em porta temporária. Para executar a demonstração acadêmica original, use um **ambiente separado** com `python -m pip install -r requisitos_locais.txt` e depois `python -B demonstrar_sem_chaves.py`. Esse roteiro usa o servidor de desenvolvimento do LangGraph e lê os registros de incidentes diretamente do E3.
 
 ## Usar os notebooks no Colab
 

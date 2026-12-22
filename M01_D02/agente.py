@@ -8,21 +8,18 @@ from uuid import uuid4
 
 # As sessões desta interface mantêm a telemetria local, inclusive no laboratório.
 os.environ.update(LANGSMITH_TRACING="false", LANGCHAIN_TRACING_V2="false")
-from dotenv import dotenv_values
+from configuracao import diagnosticar
 from preparar_base import preparar, ROOT
 from v140 import governanca as gov
 from ferramentas.bloco_40 import OBRIGATORIAS, OPCIONAIS, LABS, executar
 
 
 def segredos():
-    # Variáveis do ambiente prevalecem sobre um arquivo local opcional.
-    local = dotenv_values(ROOT/".env", interpolate=False) if (ROOT/".env").is_file() else {}
-    return {k: (os.environ.get(k) or local.get(k) or '').strip() for k in OBRIGATORIAS+OPCIONAIS}
+    return diagnosticar().valores
 
 
 def pendentes():
-    valores=segredos()
-    return [k for k in OBRIGATORIAS if not valores[k]]
+    return list(diagnosticar().problemas)
 
 
 class Conversa:
@@ -39,7 +36,7 @@ class Conversa:
     def limpar(self):
         self.temporario.cleanup()
 
-    def responder(self,pergunta,modo,*,autorizar=False,perfil='Técnico',operador='Eduardo Ramos',decisao=None):
+    def responder(self,pergunta,modo,*,autorizar=False,perfil='Técnico',operador='Eduardo Ramos',decisao=None,credenciais=None):
         if self.ocupado:
             raise RuntimeError("Aguarde o pedido que está em execução.")
         if self.pausa and not decisao:
@@ -64,7 +61,7 @@ class Conversa:
                         raise ValueError("Não há uma autorização em aberto.")
                     extra=dict(pedido=self.pausa["pedido"],pausa_id=self.pausa['pausa']['id'],decisao=decisao)
                     limpo=self.pausa["pergunta"]
-                resultado=executar(self.dados,self.nome,numero,limpo,modo=modo,segredos=segredos(),
+                resultado=executar(self.dados,self.nome,numero,limpo,modo=modo,segredos=segredos() if credenciais is None else credenciais,
                     autorizado=autorizar,perfil=perfil,operador=operador,**extra)
             else:
                 raise ValueError("Modo não reconhecido.")

@@ -17,8 +17,10 @@ PARA EXPERIMENTAR NO WINDOWS
 1. Baixe M01_D02_Streamlit.zip do Drive ou o ZIP do GitHub. Extraia tudo
    para uma pasta curta e particular. Não abra o aplicativo dentro do ZIP.
 2. Com Python 3.12 de 64 bits instalado, abra INICIAR_STREAMLIT.bat.
-   A primeira instalação usa internet. Deixe a janela do terminal aberta.
-3. Acesse http://127.0.0.1:8501 se o navegador não abrir sozinho.
+   Também é possível abrir iniciar.py com o Python. A primeira instalação
+   usa internet. Deixe a janela do terminal aberta.
+3. Abra o endereço mostrado no terminal se o navegador não abrir.
+   O padrão é http://127.0.0.1:8501. A porta pode mudar se estiver em uso.
    Em Consulta local, experimente as perguntas abaixo na mesma conversa.
 
    Qual o regime previdenciário de Piracicaba/SP?
@@ -28,12 +30,13 @@ PARA EXPERIMENTAR NO WINDOWS
 
 4. Em Laboratório, execute a aprovação e o veto. Os dois cenários usam o
    grafo do Bloco 40 com dados e respostas de modelo simulados.
-5. Para sair, pressione Ctrl+C no terminal. Se a porta já estiver em uso,
-   encerre sua execução anterior ou use o procedimento manual do README.
+5. Para sair, pressione Ctrl+C no terminal.
 
 Os dois modos acima dispensam chaves. Agente v140 · APIs requer serviços
-configurados e pode gerar cobrança. Use as instruções do README. Nunca
-grave chaves em uma pasta compartilhada.
+configurados e pode gerar cobrança. Confira o caminho no Diagnóstico do
+.env e clique em Reler .env após corrigir o arquivo. Informe seu nome na
+barra lateral, pressione Enter e autorize o uso no painel principal.
+Nunca grave chaves em uma pasta compartilhada.
 
 A interface Streamlit foi adicionada após o congelamento. O histórico de
 avaliação e as evidências da v140 estão preservados em separado.

@@ -10,9 +10,10 @@ import streamlit as st
 RAIZ=Path(__file__).resolve().parent
 if str(RAIZ) not in sys.path:
     sys.path.insert(0,str(RAIZ))
-st.set_page_config(page_title="Agente Previdenciário · RPPS",page_icon=":material/account_balance:",
+st.set_page_config(page_title="Agente Previdenciário · RPPS",page_icon="🏛️",
                    layout="wide",initial_sidebar_state="expanded")
-from agente import Conversa, pendentes, laboratorio
+from agente import Conversa, laboratorio, OBRIGATORIAS
+from configuracao import diagnosticar
 from preparar_base import preparar
 from v140 import governanca as gov
 
@@ -25,6 +26,16 @@ def iniciar():
 st.markdown("""<style>
 [data-testid="stAppViewContainer"] .block-container {max-width:1080px;padding-top:2.7rem;padding-bottom:6.5rem}
 [data-testid="stSidebar"] {border-right:1px solid #d8e6e5}
+[data-testid="stIconMaterial"] {overflow:hidden;max-width:1.25em;white-space:nowrap}
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"],
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"] {font-size:0!important;max-width:none}
+[data-testid="stSidebarCollapseButton"] [data-testid="stIconMaterial"]::after {content:"‹";font:24px sans-serif}
+[data-testid="stExpandSidebarButton"] [data-testid="stIconMaterial"]::after {content:"›";font:24px sans-serif}
+.configlinha {display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:5px 12px;padding:10px 0;border-top:1px solid #e1eaed}
+.configlinha code {font-size:.88rem;overflow-wrap:anywhere}
+.configlinha span {color:#497481;font-size:.88rem}
+.configlinha b {font-size:.93rem;max-width:100%}
+
 [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.8rem}
 [data-testid="stChatMessage"] {padding:1rem 1.15rem;margin:0 0 .5rem;border-radius:16px}
 [data-testid="stChatMessage"] p {line-height:1.62}
@@ -36,7 +47,37 @@ h2,h3 {color:#183c50;letter-spacing:-.016em}
 .marca small {color:#a3e6d5;letter-spacing:.14em;font-weight:650;font-size:.68rem}
 .pill {display:inline-block;padding:5px 12px;border-radius:50px;font-size:.76rem;font-weight:650;color:#05605a;background:#e0f3ec;margin:.2rem 0 .4rem}
 [data-testid="stChatInput"] {border-radius:15px}
-div.stButton>button {border-radius:10px;text-align:left}
+/* Rótulos independentes das fontes de ícones e da tradução automática. */
+:is(.stButton,.stDownloadButton,.stFormSubmitButton) button {
+    box-sizing:border-box; min-height:2.75rem; height:auto; max-width:100%;
+    padding:.62rem .82rem; border-radius:10px; justify-content:center;
+    white-space:normal; text-align:center; line-height:1.35; overflow-wrap:anywhere;
+}
+:is(.stButton,.stDownloadButton,.stFormSubmitButton) button :is(div,p,span) {
+    min-width:0; max-width:100%; white-space:normal; word-break:normal;
+    overflow-wrap:anywhere; line-height:1.35; text-align:center;
+}
+:is(.stButton,.stDownloadButton,.stFormSubmitButton) button p {
+    margin:0; font-size:.94rem; font-weight:550; font-family:inherit;
+}
+[data-testid="stSidebar"] :is(p,.marca strong,.stText) {overflow-wrap:anywhere}
+[data-testid="stSidebar"] :is(.stButton,.stDownloadButton) button {width:100%}
+.st-key-exemplos {container-type:inline-size}
+.st-key-exemplos [data-testid="stHorizontalBlock"] {align-items:stretch}
+.st-key-exemplos [data-testid="stColumn"] {min-width:0; background:#fff; border-radius:14px}
+.st-key-exemplos [data-testid="stColumn"] > [data-testid="stVerticalBlock"] {
+    height:100%; display:flex; flex-direction:column; gap:.85rem;
+}
+.st-key-exemplos [data-testid="stColumn"] [data-testid="stElementContainer"]:last-child {margin-top:auto}
+.st-key-exemplos .pergunta {overflow-wrap:anywhere; color:#17394f}
+.st-key-exemplos .pergunta strong {display:block;font-size:1.02rem;line-height:1.4;margin-bottom:.7rem}
+.st-key-exemplos .pergunta div {font-size:.94rem;line-height:1.52;color:#506775}
+.st-key-exemplos button {color:#096458;border-color:#b0d7d0;background-color:#f4fbf9}
+.st-key-exemplos button:hover {border-color:#06796e;background:#e2f6ef}
+@container (max-width: 715px) {
+    .st-key-exemplos [data-testid="stHorizontalBlock"] {flex-direction:column}
+    .st-key-exemplos [data-testid="stColumn"] {width:100%!important;flex:1 1 auto!important}
+}
 @media (max-width:670px) {[data-testid="stAppViewContainer"] .block-container {padding-top:3.3rem}}
 </style>""",unsafe_allow_html=True)
 try:
@@ -55,6 +96,68 @@ def limpar():
     SS.sessao=Conversa()
     for k in ('laboratorio','pendente','ocorrencia','autorizar','entrada'):
         SS.pop(k,None)
+
+
+def esquecer():
+    limpar()
+    for k in ('acesso_temporario','preferir_arquivo','chave_ui','url_ui','publica_ui','responsavel'):
+        SS.pop(k,None)
+
+
+def voltar_local():
+    esquecer()
+    SS.area='Consulta local'
+
+
+def revogar():
+    SS.pop("autorizar",None)
+    SS.pop("pendente",None)
+
+
+def usar_acesso():
+    # Os três campos opcionais ficam apenas na sessão do navegador atual.
+    novos = {k:(SS.get(campo) or '').strip() for k,campo in zip(
+        OBRIGATORIAS, ('chave_ui','url_ui','publica_ui')) if (SS.get(campo) or '').strip()}
+    if novos:
+        SS.acesso_temporario={**SS.get('acesso_temporario',{}),**novos}
+    revogar()
+
+
+def configurar():
+    temporario=SS.get('acesso_temporario',{})
+    cfg=diagnosticar(temporario,preferir_arquivo=bool(SS.get('preferir_arquivo')))
+    if cfg.conflito:
+        st.checkbox("Usar o .env quando houver valores diferentes no ambiente",key='preferir_arquivo',
+                    on_change=revogar,disabled=bool(sessao.perfil))
+    if not cfg.pronta:
+        st.subheader("Conferir o acesso às APIs")
+        st.write("Abra o arquivo indicado abaixo, ajuste os campos pendentes e clique em **Reler .env**. A conferência é local e não consome créditos.")
+    with st.expander("Diagnóstico do .env",expanded=not cfg.pronta):
+        st.caption("Arquivo usado pelo Streamlit" if cfg.arquivo else "Local procurado pelo Streamlit")
+        st.text(str(RAIZ/(cfg.arquivo or '.env')))
+        if cfg.arquivo:
+            st.caption(f"{cfg.linhas} de 3 nomes obrigatórios reconhecidos no arquivo. Os valores ficam ocultos.")
+        for k in OBRIGATORIAS:
+            falha=cfg.problemas.get(k)
+            cor='#995204' if falha else '#086e5f'
+            st.markdown('<div class="configlinha"><code translate="no">'+k+'</code><span>'+
+                escape(cfg.origem[k])+'</span><b style="color:'+cor+'">'+
+                escape(falha or "Formato aceito")+'</b></div>',unsafe_allow_html=True)
+        for aviso in cfg.avisos:
+            st.caption(aviso)
+        st.caption("A conferência verifica a presença e o formato. O acesso aos provedores depende da conta e será usado ao enviar uma pergunta autorizada.")
+        st.button("Reler .env",key='reler',on_click=revogar)
+    if not sessao.perfil:
+        with st.expander("Preencher ou corrigir apenas nesta sessão"):
+            st.caption("Opcional. Use somente no seu computador. Preencha apenas o que deseja substituir. Não envie chaves na conversa.")
+            with st.form('credenciais_locais',clear_on_submit=True):
+                st.text_input("Chave da OpenAI",type='password',key='chave_ui',autocomplete="off")
+                st.text_input("URL do projeto Supabase",type='password',key='url_ui',autocomplete="off")
+                st.text_input("Chave publicável do Supabase",type='password',key='publica_ui',autocomplete="off")
+                st.form_submit_button("Usar nesta sessão",on_click=usar_acesso)
+    if temporario:
+        st.button("Esquecer chaves da sessão e limpar conversa",key="esquecer",on_click=esquecer)
+    return cfg
 
 
 def preparar_exemplo(p):
@@ -90,7 +193,7 @@ def trilha(r):
 
 def saida(r):
     fim=r.get('final',{})
-    with st.chat_message('assistant',avatar=':material/account_balance:'):
+    with st.chat_message('assistant'):
         estado=r.get('status','registrada')
         st.caption(f"Turno {r['turno']}    ·    {estado.upper()}    ·    {r['tempo']:.2f} s".replace('.',','))
         if estado=='retida':
@@ -113,30 +216,28 @@ def saida(r):
 
 
 with st.sidebar:
-    st.markdown('<div class="marca"><small>INFNET  /  M01.D02</small><strong>Agente<br>Previdenciário</strong></div>',unsafe_allow_html=True)
-    modo=st.radio("Ambiente",['Consulta local','Agente v140 · APIs','Laboratório'],key='area',on_change=limpar)
+    st.markdown('<div class="marca" translate="no"><small>INFNET  /  M01.D02</small><strong>Agente<br>Previdenciário</strong></div>',unsafe_allow_html=True)
+    modo=st.radio("Ambiente",['Consulta local','Agente v140 · APIs','Laboratório'],key='area',on_change=esquecer)
     if modo!='Laboratório':
-        st.button("Nova conversa",key="nova",icon=":material/add:",use_container_width=True,on_click=limpar)
+        st.button("Nova conversa",key="nova",width="stretch",on_click=limpar)
     sessao=SS.sessao
     perfil='Técnico'
     operador='Eduardo Ramos'
     habilitado=True
     if modo=='Agente v140 · APIs':
         perfil=st.selectbox("Perfil",['Técnico','Orientativo'],disabled=bool(sessao.perfil))
-        operador=st.text_input("Responsável pela revisão",value="",placeholder="Seu nome",disabled=bool(sessao.perfil))
-        falta=pendentes()
-        if falta:
-            st.warning("O atendimento externo requer configuração local.")
-            st.code("\n".join(falta),language=None)
-            st.caption("Consulte o arquivo .env.exemplo. Nunca informe chaves na conversa.")
-        try:gov.politica(operador,16,320,False)
+        operador=st.text_input("Responsável pela revisão",key="responsavel",placeholder="Seu nome",
+                               disabled=bool(sessao.perfil),on_change=revogar)
+        try:
+            gov.politica(operador,16,320,False)
+            identificado=True
         except ValueError:
-            falta.append('responsável')
-            st.caption("Informe o nome do responsável pela revisão.")
-        habilitado=st.checkbox("Autorizo consultas com possível cobrança",key="autorizar",disabled=bool(falta)) and not falta
+            identificado=False
+            st.caption("Digite seu nome e pressione Enter.")
+        st.caption("A autorização de uso aparece no painel principal.")
     elif modo=='Consulta local':
         st.caption(f"{n_bases} arquivos oficiais do CADPREV")
-        st.caption("Cadastro e CRP · 04/12/2026  \nDeclarações do DRAA · 06/11/2026")
+        st.caption("Cadastro e CRP · 4 de dezembro de 2026  \nDRAA · 6 de novembro de 2026")
         if sessao.memoria.get('alvo'):
             ente=sessao.memoria['alvo']
             st.markdown("**Ente em contexto**")
@@ -146,13 +247,12 @@ with st.sidebar:
         st.caption("Grafo real do Bloco 40. Serviços externos e modelos simulados.")
     if sessao.historico:
         st.download_button("Baixar conversa",json.dumps(sessao.historico,indent=2,ensure_ascii=False),
-                           file_name="consulta_rpps.json",mime='application/json',icon=":material/download:")
-    st.divider()
+                           file_name="consulta_rpps.json",mime='application/json',width='stretch')
     st.markdown("**Material da disciplina**")
     for destino,titulo in [('documentacao/eduardo_ramos_ai-agents_langgraph-multiagent.pdf','Relatório técnico'),('evidencias/E3_Avaliacao_e_Monitoramento_v140.zip','Avaliação e rastros')]:
         p=RAIZ/destino
         if p.exists():
-            st.download_button(titulo,p.read_bytes(),file_name=p.name,use_container_width=True,icon=':material/download:')
+            st.download_button(titulo,p.read_bytes(),file_name=p.name,width="stretch")
     st.caption("Eduardo Andrade Ramos  \nArquiteturas Multiagentes com LangGraph")
 
 st.markdown('<div class="eyebrow">RPPS &nbsp; / &nbsp; AGENTE PREVIDENCIÁRIO</div>',unsafe_allow_html=True)
@@ -161,8 +261,8 @@ if modo=='Laboratório':
     st.write("Execute o grafo do Bloco 40 com os cenários de validação da v140. A norma, a pergunta e as respostas dos modelos são fictícias. A decisão de publicação passa pelo Supervisor.")
     st.info("Ensaio sem credenciais. Os resultados não servem como fonte jurídica.")
     a,b=st.columns(2)
-    ok=a.button("Executar caso de aprovação",key='lab_ok',icon=":material/check_circle:",use_container_width=True)
-    veto=b.button("Executar caso de veto",key='lab_veto',icon=":material/block:",use_container_width=True)
+    ok=a.button("Executar caso de aprovação",key='lab_ok',width="stretch")
+    veto=b.button("Executar caso de veto",key='lab_veto',width="stretch")
     if ok or veto:
         SS.pop('laboratorio',None)
         with st.spinner("Executando o grafo e conferindo o parecer…"):
@@ -180,23 +280,30 @@ st.title('Atendimento previdenciário' if online else 'Consulta ao CADPREV')
 if online:
     st.markdown('<span class="pill">Bloco 40 · LangGraph · Supabase</span>',unsafe_allow_html=True)
     st.write("Pesquise dados cadastrais e normas com o Supervisor e as equipes da v140. As perguntas podem ser encaminhadas a provedores externos.")
-    if not habilitado:
-        st.info("Para usar modelos externos, complete a configuração e autorize o custo na barra lateral. A consulta local e o laboratório funcionam sem chaves.")
+    cfg=configurar()
+    if not cfg.pronta:
+        st.button("Usar consulta local sem chaves",key="ir_local",on_click=voltar_local)
+    elif not identificado:
+        st.info("Informe seu nome em **Responsável pela revisão**, na barra lateral, e pressione Enter.")
+    habilitado=st.checkbox("Autorizo consultas com possível cobrança",key="autorizar",
+                           disabled=not (cfg.pronta and identificado)) and cfg.pronta and identificado
+    if cfg.pronta and identificado and not habilitado:
+        st.caption("Marque a autorização para liberar a pergunta. Apenas o envio usa os serviços externos.")
 else:
     st.markdown('<span class="pill">Dados locais · Sem chamadas pagas</span>',unsafe_allow_html=True)
     st.write("Consulte o regime, CNPJ, CRP, histórico, segregação de massa ou custeio de um ente. Informe o município e a UF ou indique o Distrito Federal.")
     st.caption("O fluxo local usa regras de interpretação e o AgentTool cadastral da v140. A pesquisa jurídica fica no modo Agente v140 · APIs.")
 
-if not sessao.historico and not sessao.pausa:
+if habilitado and not sessao.historico and not sessao.pausa:
     st.markdown("#### Experimente uma pergunta")
     exemplos=[("Regime previdenciário","Qual o regime previdenciário de Piracicaba/SP?"),("Taxa de administração","Qual a taxa de administração do DF no DRAA de 2026?"),("Segregação de massa","O DF tem segregação de massa em 2026?")]
-    for col,(nome,q) in zip(st.columns(3),exemplos):
-        with col:
-            with st.container(border=True):
-                st.markdown('**'+nome+'**')
-                st.caption(q)
-                st.button("Consultar",key="pergunta_"+nome,icon=":material/arrow_forward:",disabled=not habilitado,
-                          use_container_width=True,on_click=preparar_exemplo,args=(q,))
+    with st.container(key="exemplos"):
+        for col,(nome,q) in zip(st.columns(3,border=True,gap='medium'),exemplos):
+            with col:
+                st.markdown('<div class="pergunta" translate="no"><strong>'+escape(nome)+
+                            '</strong><div>'+escape(q)+'</div></div>',unsafe_allow_html=True)
+                st.button("Consultar",key="pergunta_"+nome,width="stretch",
+                          on_click=preparar_exemplo,args=(q,))
     st.caption("Não informe senhas, chaves ou dados pessoais.")
 for r in sessao.historico:
     with st.chat_message('user'):st.text(r['pergunta'])
@@ -219,7 +326,7 @@ if pend:
             fonte=st.number_input('Número da fonte, em caso de edição',min_value=1,value=1)
             if st.form_submit_button("Confirmar decisão",disabled=not habilitado):
                 decisao={'escolha':escolha,'redacao':redacao,'fonte':int(fonte)}
-msg=st.chat_input("Faça sua pergunta sobre o RPPS…",key='entrada',max_chars=4000,disabled=not habilitado or bool(pend))
+msg=st.chat_input("Faça sua pergunta sobre o RPPS…" if habilitado else "Conclua as etapas de acesso acima para perguntar",key='entrada',max_chars=4000,disabled=not habilitado or bool(pend))
 msg=SS.pop("pendente",None) or msg
 if decisao:
     msg=pend['pergunta']
@@ -229,7 +336,8 @@ if msg and habilitado:
     try:
         with st.spinner("Consultando o grafo da v140…" if online else "Conferindo o cadastro e as fontes…"):
             sessao.responder(msg,'online' if online else 'local',autorizar=bool(online and habilitado),
-                             perfil=perfil,operador=operador,decisao=decisao)
+                             perfil=perfil,operador=operador,decisao=decisao,
+                             credenciais=cfg.valores if online else None)
     except Exception as exc:
         st.error("O atendimento foi interrompido. Nenhum pedido foi reenviado automaticamente. Confira as configurações ou abra uma nova conversa. Tipo de ocorrência · "+type(exc).__name__)
     else:

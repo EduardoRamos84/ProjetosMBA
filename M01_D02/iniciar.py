@@ -4,9 +4,23 @@ import hashlib
 import os
 import subprocess
 import sys
+import socket
 import venv
 
 RAIZ = Path(__file__).resolve().parent
+
+
+def porta_disponivel():
+    for porta in range(8501,8511):
+        with socket.socket(socket.AF_INET,socket.SOCK_STREAM) as teste:
+            if hasattr(socket,'SO_EXCLUSIVEADDRUSE'):
+                teste.setsockopt(socket.SOL_SOCKET,socket.SO_EXCLUSIVEADDRUSE,1)
+            try:
+                teste.bind(('127.0.0.1',porta))
+            except OSError:
+                continue
+            return porta
+    raise OSError("As portas locais de 8501 a 8510 estão ocupadas. Encerre uma instância anterior.")
 
 
 def main():
@@ -14,6 +28,14 @@ def main():
         print("Para usar o iniciador, instale o Python 3.12 de 64 bits.")
         return 2
     os.chdir(RAIZ)
+    print("Aplicativo ·",RAIZ,flush=True)
+    print("Python ·",sys.version.split()[0],flush=True)
+    for nome in ("configuracao.py","streamlit_app.py","preparar_base.py","v140/pacote_31.py","requirements.txt"):
+        if not (RAIZ/nome).is_file():
+            print("Falta",nome,"na pasta do projeto. Extraia a distribuição completa antes de abrir.")
+            return 2
+    config=next((c for c in (".env",".env.txt","env","env.txt") if (RAIZ/c).is_file()),None)
+    print("Configuração local ·",config or "arquivo opcional não encontrado",flush=True)
     os.environ.update(PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     os.environ.pop("PYTHONPATH", None)
     os.environ.pop("PYTHONHOME", None)
@@ -32,9 +54,13 @@ def main():
         subprocess.run([str(py), "-m", "pip", "check"], check=True)
         marca.write_text(resumo, encoding="ascii")
     subprocess.run([str(py), "-B", "preparar_base.py"], check=True)
+    porta=porta_disponivel()
+    if porta!=8501:
+        print("A porta 8501 já está ocupada. Use a nova página abaixo.",flush=True)
+    print(f"Abra http://127.0.0.1:{porta} no navegador se ele não abrir sozinho.", flush=True)
     print("Para encerrar, pressione Ctrl+C nesta janela.", flush=True)
     return subprocess.call([str(py),"-B","-m","streamlit","run","streamlit_app.py",
-        "--server.address=127.0.0.1", "--server.port=8501","--server.headless=false",
+        "--server.address=127.0.0.1", f"--server.port={porta}","--server.headless=false",
         "--browser.serverAddress=127.0.0.1","--browser.gatherUsageStats=false"])
 
 
