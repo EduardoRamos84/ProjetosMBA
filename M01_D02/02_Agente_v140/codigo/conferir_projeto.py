@@ -9,12 +9,15 @@ from preparar_base import preparar, ROOT
 AGENTE = ROOT.parent
 EVIDENCIAS = ROOT / "evidencias"
 ORIGINAIS = "evidencias/originais_memoria_v140.zip"
-REVISADOS = {
+OUTROS_ORIGINAIS = "evidencias/originais_revisao_R3_R4.zip"
+ADICIONAIS = {
     "v140/watchdog_38.py",
     "v140/despacho_35.py",
     "v140/pacote_31.py",
     "v140/provas_138.py",
     "v140/componentes/defesa_atendimento.py",
+}
+REVISADOS = ADICIONAIS | {
     "v140/componentes/conferencia.py", "v140/contexto_35.py", "v140/componentes/decisoes.py",
     "v140/M01_D02_Agente_Previdenciario_v0_140.ipynb",
     "v140/validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb",
@@ -27,13 +30,13 @@ ATIVOS = REVISADOS | {
     "compartilhado/ferramentas/identificacao_municipio/identificar_municipio.py",
     "v140/custeio_conversa.py", "v140/validacao/verificar_custeio_conversa.py",
     "v140/validacao/verificar_memoria_ente.py",
-    "conferir_projeto.py", "requisitos_locais.txt", ORIGINAIS,
+    "conferir_projeto.py", "requisitos_locais.txt", ORIGINAIS, OUTROS_ORIGINAIS, "evidencias/memoria_v140.sha256",
 }
 
 
 def conferir_memoria():
     """Verificar o código em uso e, separadamente, os 300 originais do E3."""
-    linhas = (EVIDENCIAS/"memoria_v140.sha256").read_text(encoding="utf-8").splitlines()
+    linhas = (EVIDENCIAS/"revisao_R3_R4.sha256").read_text(encoding="utf-8").splitlines()
     nomes = set()
     for linha in linhas:
         soma, nome = linha.split("  ", 1)
@@ -48,7 +51,10 @@ def conferir_memoria():
 
     manifesto = (EVIDENCIAS/"v140.sha256").read_text(encoding="utf-8").splitlines()
     vistos = set()
-    with ZipFile(ROOT/ORIGINAIS) as originais:
+    with ZipFile(ROOT/ORIGINAIS) as originais, ZipFile(ROOT/OUTROS_ORIGINAIS) as adicionais:
+        if (adicionais.testzip() is not None or set(adicionais.namelist()) != ADICIONAIS
+                or len(adicionais.namelist()) != len(ADICIONAIS)):
+            raise ValueError("Confira o arquivo de originais da revisão R3 e R4.")
         if originais.testzip() is not None:
             raise ValueError("Cópia dos originais ilegível.")
         for linha in manifesto:
@@ -57,14 +63,15 @@ def conferir_memoria():
             arq = ROOT/nome
             if nome in vistos or not arq.resolve().is_relative_to(ROOT/"v140"):
                 raise ValueError("Caminho inesperado no manifesto · " + caminho)
-            dados = originais.read(nome) if nome in REVISADOS else arq.read_bytes()
+            fonte = adicionais if nome in ADICIONAIS else originais
+            dados = fonte.read(nome) if nome in REVISADOS else arq.read_bytes()
             if sha256(dados).hexdigest() != soma:
                 raise ValueError("Confira a cópia de " + caminho)
             vistos.add(nome)
     if len(vistos) != 300 or not REVISADOS <= vistos:
         raise ValueError("Manifesto incompleto da v140.")
     print("Base v140 ·", len(vistos - REVISADOS), "originais em uso e",
-          len(REVISADOS), "originais no ZIP da revisão. Total de", len(vistos), "conferidos.")
+          len(REVISADOS), "originais nos ZIPs das revisões. Total de", len(vistos), "conferidos.")
 
 
 def conferir(em_uso=False):

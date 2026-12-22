@@ -55,7 +55,7 @@ A base de comparação foi a [distribuição anterior do GitHub](https://github.
 
 A conferência comparou identificadores, tipos, ordem, definições, controles, links, metadados, contadores e saídas. O principal Final do Drive conservou as três células com saídas e os parâmetros da execução anterior. A cópia do GitHub permanece limpa. As alterações correspondentes são iguais nos dois principais e nos dois auxiliares. As células do auxiliar 40.6B leram as duas conversas e exibiram um diagnóstico sintético adicional.
 
-A abertura isolada usou apenas a pasta ProjetosMBA e incluiu as duas entradas principais, as duas auxiliares e a cópia em uso do Drive. A autorização de chamadas ficou desligada na sessão de teste. O teste de integridade conferiu os 300 arquivos do congelamento original, 290 em uso e 10 preservados no ZIP. Os oito itens do arquivo de preservação anterior continuam idênticos. O manifesto de revisão cobre 21 arquivos. Os 55 itens do E3 e os oito recortes CSV foram verificados.
+A abertura isolada usou apenas a pasta ProjetosMBA e incluiu as duas entradas principais, as duas auxiliares e a cópia em uso do Drive. A autorização de chamadas ficou desligada na sessão de teste. O teste de integridade conferiu os 300 arquivos do congelamento original, 290 em uso e 10 preservados nos dois arquivos ZIP. O ZIP anterior e o respectivo manifesto permaneceram intactos. Os cinco originais adicionais estão em `originais_revisao_R3_R4.zip`. O manifesto `revisao_R3_R4.sha256` cobre 23 arquivos, incluindo o ZIP e o manifesto anteriores. Os 55 itens do E3 e os oito recortes CSV foram verificados.
 
 ## Repetição
 

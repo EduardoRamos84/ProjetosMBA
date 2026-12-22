@@ -183,13 +183,12 @@ quando o registro contiver esses campos.
 
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
-evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
-290 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
-preserva os originais de contexto_35.py, despacho_35.py, watchdog_38.py,
-pacote_31.py, provas_138.py, componentes/defesa_atendimento.py,
-componentes/decisoes.py,
-componentes/conferencia.py, M01_D02_Agente_Previdenciario_v0_140.ipynb e
-validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb.
+evidencias/revisao_R3_R4.sha256. Dos 300 arquivos do congelamento, 290
+seguem em uso sem mudanças. O ZIP originais_memoria_v140.zip e o manifesto
+memoria_v140.sha256 da revisão anterior foram mantidos intactos. Os
+cinco originais adicionais de despacho_35.py, watchdog_38.py, pacote_31.py,
+provas_138.py e componentes/defesa_atendimento.py ficaram separados em
+evidencias/originais_revisao_R3_R4.zip.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
 Os guias em PDF preservam referências históricas. Para esta distribuição,
