@@ -16,3 +16,5 @@ consulta_rpps*.json
 dados/cadprev/2026-11-06/2[345]-*.csv
 .DS_Store
 Thumbs.db
+!.env.exemplo
+.streamlit/secrets.toml

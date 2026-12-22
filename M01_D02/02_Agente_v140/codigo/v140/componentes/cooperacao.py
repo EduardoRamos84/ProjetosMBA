@@ -856,7 +856,7 @@ def ponderar_36(state,config: RunnableConfig):
         if m["task_id"]==state["caso"]["task_id"] and m["status"]!="done":
             pareceres.pop(m["sender"],None)
     if globals().get("BLOCO_ORIGEM")==40 and any(m["status"]=="error" for m in state["episodic_memory"]):
-        relato=dict(criterio="suficiencia",decisao="revisão",motivo="Parecer indisponível. Conferir as provas restantes antes de concluir.",
+        relato=dict(tarefa=state["caso"]["task_id"],criterio="suficiencia",decisao="revisão",motivo="Parecer indisponível. Conferir as provas restantes antes de concluir.",
                     debates=[],rodadas=0,chamadas=0)
         return {"consenso_36":relato,"human_escalation_required":True}
     consultar=None

@@ -17,11 +17,9 @@ MESES_PARA_RECONSULTAR = 3
 
 
 def caminho_banco():
-    # Todas as versões do agente no Windows usam o mesmo arquivo. Os testes
-    # podem apontar para um banco temporário sem tocar nos dados do usuário.
-    padrao = (Path(r"C:\Estudos\Dados_Agente_Previdenciario") if os.name == "nt"
-              else Path.home() / "Dados_Agente_Previdenciario")
-    return Path(os.environ.get("CADPREV_SQLITE") or padrao / "cadprev.sqlite3")
+    # Uma base para a distribuição atual. O servidor pode definir outra por sessão.
+    padrao = Path(__file__).resolve().parents[3] / "conversas" / "v140" / "cache_cadprev.sqlite"
+    return Path(os.environ.get("CADPREV_SQLITE") or padrao)
 
 
 def montar_registro(ente, api, base, fontes_regime, verificado_em, fontes_identificacao):

@@ -5,6 +5,21 @@ M01.D02 | Arquiteturas Multiagentes com LangGraph [26E4_3]
 Vídeo da demonstração
 https://youtu.be/jjs95pLkVfY
 
+INÍCIO RÁPIDO
+
+Extraia o ZIP inteiro em uma pasta nova. Abra ProjetosMBA/M01_D02.
+Para o Colab, copie ProjetosMBA para a raiz do Meu Drive e siga as seções
+1 a 3. Evite duplicar a pasta ProjetosMBA dentro dela mesma.
+Para o Streamlit, use a cópia extraída no computador e siga a seção 4.
+Para examinar as evidências, comece pelos PDFs indicados abaixo.
+
+O ZIP inclui o relatório, os anexos A, B e C, os guias, os quatro notebooks,
+o código de apoio, o Streamlit, as evidências E3 e os oito recortes do
+CADPREV. A pasta 03_video contém o link da apresentação. No GitHub, a pasta
+do vídeo se chama "03-link video". O MP4 e a versão histórica da pasta
+04_Streamlit_Academico ficam fora deste ZIP. A publicação mais recente do
+pacote fica em 05_Entrega_Final, nas cópias de distribuição.
+
 PARA AVALIAR SEM EXECUTAR O CÓDIGO
 
 Abra 01_Relatorio_e_Anexos e comece por
@@ -16,6 +31,10 @@ a avaliação e o C para o roteiro de execução e os grafos.
 Os registros da execução estão em 02_Agente_v140/codigo/evidencias.
 Extraia E3_Avaliacao_e_Monitoramento_v140.zip em outra pasta e abra
 Evidencias/LEIA_ME.md. Essa leitura dispensa credenciais e chamadas pagas.
+
+As referências nos anexos documentam etapas do projeto. Alguns links
+externos dependem de permissão. A consulta ao relatório, aos anexos, aos
+guias e ao E3 incluídos no ZIP funciona sem acesso aos repositórios privados.
 
 1. PREPARAR O GOOGLE COLAB
 
@@ -44,6 +63,11 @@ Para consultas reais com SUPABASE, configure também SUPABASE_URL e
 SUPABASE_PUBLISHABLE_KEY de uma base própria já preparada. As credenciais,
 a base remota e as conversas pessoais do autor ficam fora da entrega.
 Não cole chaves nas células. As consultas externas podem gerar cobrança.
+
+O índice FAISS nacional é opcional e externo. Para usá-lo, indique a pasta
+de um índice compatível em FAISS_NACIONAL_PASTA ou coloque o acervo em
+codigo/dados/faiss_nacional. A comparação J do Bloco 30 é opcional e vem
+desligada. O projeto não recria o índice nem exige pastas pessoais do autor.
 
 2. NOTEBOOK PRINCIPAL | ATENDIMENTO
 
@@ -131,12 +155,36 @@ Não mova os notebooks nem altere o diretório de trabalho.
 A 40.7 só é necessária se abrir o servidor de laboratório na 40.4.
 Nesse caso, marque ENCERRAR_LAB40 e execute a 40.7 ao terminar.
 
-CONFERÊNCIA LOCAL OPCIONAL
+4. STREAMLIT | USO NO COMPUTADOR
+
+Use Python 3.12 ou 3.13 de 64 bits. A instalação inicial requer internet.
+Abra 02_Agente_v140/codigo e leia LEIA_ME_STREAMLIT.txt. No Windows, execute
+INICIAR_STREAMLIT.bat. No Linux ou macOS, execute sh iniciar_streamlit.sh
+nessa pasta. Mantenha o terminal aberto e use o endereço que aparecer.
+
+Para começar sem chaves, use Consulta local para os dados cadastrais.
+Laboratório usa cenários simulados. Para comparar com a 40J, use Agente
+v140 · APIs, os mesmos modelos, a mesma base e a mesma modalidade. Use
+credenciais próprias em uma cópia local de .env.exemplo chamada .env.
+Ative as consultas só se aceitar os custos. Para desligar, use Ctrl+C.
+
+O Colab e o Streamlit compartilham a lógica de atendimento. A interface,
+os controles de autorização e o armazenamento das sessões são próprios de
+cada ambiente. Uma conversa iniciada no Colab não aparece automaticamente
+no Streamlit. Para reproduzir uma consulta, use a mesma sequência desde
+a primeira pergunta. O auxiliar completo continua disponível no Colab.
+
+5. CONFERÊNCIA LOCAL OPCIONAL
 
 Na pasta 02_Agente_v140/codigo, antes de executar os notebooks, use
 Python 3.12 e o comando abaixo para conferir a integridade sem chaves.
 
 python -B conferir_projeto.py
+
+Os recortes 23, 24 e 25 vêm em custeio.xz nesta entrega, em .csv.zip no
+GitHub e em CSV no Drive. A preparação automática restaura os oito CSVs
+antes de consultar os dados. Preserve o arquivo compactado. A primeira
+execução requer permissão de escrita e espaço para cerca de 135 MB de CSVs.
 
 Se já houver saídas do Colab nas cópias das pastas principal ou auxiliar,
 use python -B conferir_projeto.py --em-uso. O comando relata essas saídas
@@ -183,13 +231,19 @@ quando o registro contiver esses campos.
 
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
-evidencias/revisao_R3_R4.sha256. Dos 300 arquivos do congelamento, 290
+evidencias/entrega_v140.sha256 e os arquivos da interface contra o manifesto
+evidencias/streamlit_v140.sha256. Dos 300 arquivos do congelamento, 289
 seguem em uso sem mudanças. O ZIP originais_memoria_v140.zip e o manifesto
 memoria_v140.sha256 da revisão anterior foram mantidos intactos. Os
 cinco originais adicionais de despacho_35.py, watchdog_38.py, pacote_31.py,
 provas_138.py e componentes/defesa_atendimento.py ficaram separados em
 evidencias/originais_revisao_R3_R4.zip.
+O 11º original, componentes/cooperacao.py, está preservado com as rotinas
+de preparação e verificação anteriores em evidencias/originais_portabilidade.zip.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 
 Os guias em PDF preservam referências históricas. Para esta distribuição,
 use os caminhos indicados neste LEIA_ME e a versão v140.
+
+A revisão de portabilidade e os ensaios locais estão descritos em
+02_Agente_v140/codigo/v140/logs/P110_entrega_v140.md.

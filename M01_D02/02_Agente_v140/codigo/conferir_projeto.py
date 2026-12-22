@@ -34,9 +34,39 @@ ATIVOS = REVISADOS | {
 }
 
 
+PORTABILIDADE = "evidencias/originais_portabilidade.zip"
+COOPERACAO = "v140/componentes/cooperacao.py"
+REVISADOS.add(COOPERACAO)
+ATIVOS.update({
+    "v140/componentes/cooperacao.py",
+    "preparar_base.py",
+    "dados/acervo_faiss_nacional.json",
+    "compartilhado/acervo_faiss.py",
+    "compartilhado/ferramentas/consulta_base_normativa/busca_por_assunto_cv.py",
+    "compartilhado/ferramentas/cadprev/cache_draa.py",
+    "evidencias/originais_portabilidade.zip",
+    "evidencias/streamlit_v140.sha256",
+    "evidencias/revisao_R3_R4.sha256",
+})
+
+
+def conferir_streamlit():
+    vistos = set()
+    for linha in (EVIDENCIAS/"streamlit_v140.sha256").read_text(encoding="utf-8").splitlines():
+        soma, nome = linha.split("  ", 1)
+        arq = (ROOT/nome).resolve()
+        if nome in vistos or not arq.is_relative_to(ROOT) or sha256(arq.read_bytes()).hexdigest() != soma:
+            raise ValueError("Confira a distribuição do Streamlit · " + nome)
+        vistos.add(nome)
+    from ferramentas.retomada import conferir as conferir_compartilhados
+    if len(vistos) != 44 or "streamlit_app.py" not in vistos:
+        raise ValueError("Manifesto do Streamlit incompleto.")
+    print("Streamlit ·", len(vistos), "arquivos e", conferir_compartilhados(), "módulos compartilhados conferidos.")
+
+
 def conferir_memoria():
     """Verificar o código em uso e, separadamente, os 300 originais do E3."""
-    linhas = (EVIDENCIAS/"revisao_R3_R4.sha256").read_text(encoding="utf-8").splitlines()
+    linhas = (EVIDENCIAS/"entrega_v140.sha256").read_text(encoding="utf-8").splitlines()
     nomes = set()
     for linha in linhas:
         soma, nome = linha.split("  ", 1)
@@ -51,7 +81,9 @@ def conferir_memoria():
 
     manifesto = (EVIDENCIAS/"v140.sha256").read_text(encoding="utf-8").splitlines()
     vistos = set()
-    with ZipFile(ROOT/ORIGINAIS) as originais, ZipFile(ROOT/OUTROS_ORIGINAIS) as adicionais:
+    with ZipFile(ROOT/ORIGINAIS) as originais, ZipFile(ROOT/OUTROS_ORIGINAIS) as adicionais, ZipFile(ROOT/PORTABILIDADE) as portaveis:
+        if portaveis.testzip() or set(portaveis.namelist()) != {COOPERACAO, "conferir_projeto.py", "preparar_base.py"}:
+            raise ValueError("Confira os originais da revisão de portabilidade.")
         if (adicionais.testzip() is not None or set(adicionais.namelist()) != ADICIONAIS
                 or len(adicionais.namelist()) != len(ADICIONAIS)):
             raise ValueError("Confira o arquivo de originais da revisão R3 e R4.")
@@ -63,7 +95,7 @@ def conferir_memoria():
             arq = ROOT/nome
             if nome in vistos or not arq.resolve().is_relative_to(ROOT/"v140"):
                 raise ValueError("Caminho inesperado no manifesto · " + caminho)
-            fonte = adicionais if nome in ADICIONAIS else originais
+            fonte = portaveis if nome == COOPERACAO else adicionais if nome in ADICIONAIS else originais
             dados = fonte.read(nome) if nome in REVISADOS else arq.read_bytes()
             if sha256(dados).hexdigest() != soma:
                 raise ValueError("Confira a cópia de " + caminho)
@@ -76,6 +108,7 @@ def conferir_memoria():
 
 def conferir(em_uso=False):
     conferir_memoria()
+    conferir_streamlit()
     for pasta,ref in [('principal','v140'),('auxiliar','v140/validacao')]:
         nome='M01_D02_Agente_Previdenciario_Final.ipynb'
         copia=json.loads((AGENTE/pasta/nome).read_text(encoding='utf-8'))['cells']

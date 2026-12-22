@@ -1,0 +1,105 @@
+AGENTE RPPS | v140 FINAL | STREAMLIT
+Eduardo Andrade Ramos | Instituto Infnet | M01.D02
+
+Use esta pasta codigo da distribuição ProjetosMBA. O motor da 40J e os
+módulos de memória são compartilhados com os notebooks. O perfil local
+começa vazio e fica separado da versão R4 preservada.
+
+Para comparar com a 40J, use Agente v140 · APIs. O modo Consulta local é
+restrito aos dados cadastrais. Comece por ele para testar sem cobrança.
+
+1. ABRIR NO WINDOWS
+
+Feche as versões anteriores com Ctrl+C na janela do terminal.
+Extraia o ZIP inteiro em uma pasta nova e curta. Abra a pasta
+ProjetosMBA/M01_D02/02_Agente_v140/codigo. No Linux e no macOS, use
+sh iniciar_streamlit.sh nessa pasta. Para configurar serviços no computador,
+copie .env.exemplo para .env ao lado de streamlit_app.py.
+O arquivo é necessário somente para usar os serviços externos.
+
+Dê dois cliques em INICIAR_STREAMLIT.bat. Mantenha a janela do terminal aberta.
+O iniciador também funciona pelo VS Code com python iniciar.py.
+Use Python 3.12 ou 3.13 de 64 bits. A primeira instalação requer internet.
+Ele cria um ambiente próprio desta edição, confere as bases e testa a memória local.
+Se o navegador não abrir, use exatamente o endereço impresso na janela.
+A primeira porta é http://127.0.0.1:8560. A porta pode mudar se estiver ocupada.
+Confira a marca v140 · Final e os dois cartões de memória na página de atendimento.
+
+2. ESCOLHER O AMBIENTE
+
+Consulta local usa os dados cadastrais incluídos e não exige chaves.
+Laboratório testa a publicação ou a retenção de uma resposta fictícia.
+Agente v140 · APIs executa o grafo de atendimento do Bloco 40 com provedores
+externos. O envio de perguntas e as avaliações opcionais podem gerar cobrança.
+
+Para usar o Bloco 40, selecione Agente v140 · APIs. Mantenha Persistente em
+Opções da conversa. Informe o responsável pela revisão e pressione Enter.
+Confira o Diagnóstico do .env. A configuração padrão usa OPENAI_API_KEY,
+SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY. Use uma base Supabase já preparada.
+Se quiser, configure modelos e limites em Configurar o Bloco 40J.
+Marque a autorização só quando quiser usar os serviços. Não envie chaves no chat.
+O envio ao LangSmith e o envio dos textos exigem opções próprias.
+
+3. TESTAR AS MEMÓRIAS
+
+Comece em Consulta local. Depois repita em Agente v140 · APIs se desejar.
+Em Opções da conversa, escolha Persistente. Envie uma pergunta por vez.
+
+Qual é o regime previdenciário de Piracicaba/SP?
+E a contribuição patronal em 2026?
+
+Confirme que a segunda pergunta usa Piracicaba/SP e 2026.
+Clique em Salvar referência ou em Atualizar referência. Confira se a indicação
+Usar em novas conversas está marcada. Agora envie a pergunta a seguir.
+
+E de Valença?
+
+Aguarde o pedido de UF. Digite sair ou use Encerrar conversa.
+Para um teste mais forte, pare o servidor com Ctrl+C e execute o BAT de novo.
+Entre em Histórico e use Reabrir na conversa anterior.
+No modo APIs, autorize novamente se quiser consultar os provedores. Digite apenas
+
+RJ
+
+A consulta deve recuperar a contribuição patronal de Valença/RJ em 2026.
+Confira Consulta retomada. A disponibilidade de dados para o ente é outra questão.
+Mantenha salva a referência original de Piracicaba. Clique em Nova conversa.
+O histórico deve estar vazio. Envie
+
+E a dos servidores ativos?
+
+A indicação Memória de longo prazo deve apontar para Piracicaba/SP e 2026.
+O agente faz uma nova consulta. Para trocar ou remover a referência, use
+Histórico > Memória de longo prazo. Apagar uma conversa e remover uma referência
+são operações separadas. No modo Avulsa, cada pergunta começa sem contexto salvo.
+
+4. FILA, CONTROLES E EVIDÊNCIAS
+
+Fila de perguntas aceita uma pergunta por linha e processa em ordem.
+Para enviar outra pergunta durante o atendimento, abra Configurar o Bloco 40J,
+entre em Execução e marque Receber novas perguntas durante o processamento.
+Mantenha a aba aberta. Suspender novas delegações sinaliza a parada ao grafo.
+Uma chamada já iniciada pode terminar. Pausar após este pedido preserva os demais.
+Se houver revisão, complete o pedido ou tome uma decisão no próprio painel.
+Após uma interrupção, reabra pelo Histórico e use Recuperar pedido quando indicado.
+A retomada pode envolver nova cobrança. Não repita a pergunta em outra aba.
+
+Em Auditoria 40K, selecione uma conversa persistente feita no modo APIs e use
+Conferir registros. Para enviar feedback, preparar um caso de regressão ou
+exportar os dados, escolha a etapa específica. Revise os textos antes de compartilhar.
+Em Arquitetura, consulte os grafos e as funções do notebook.
+
+5. OPCIONAIS E PRIVACIDADE
+
+O grafo embutido é o padrão. Para o Agent Server opcional ou provedores adicionais,
+feche o Streamlit e use INSTALAR_EXTRAS.bat. Selecione apenas os itens desejados.
+Depois abra INICIAR_STREAMLIT.bat novamente. O FAISS nacional precisa do índice
+existente indicado no .env. Veja .env.exemplo e o LEIA_ME da pasta M01_D02.
+
+O histórico fica no perfil do Windows em
+%LOCALAPPDATA%\AgenteRPPS\Streamlit_140_Final
+O SQLite é local e não é criptografado pelo aplicativo. Quem usa essa mesma
+conta pode ler registros. Evite dados pessoais ou sigilosos. Nunca compartilhe
+.env, os bancos de dados ou uma cópia da pasta depois de incluir suas chaves.
+Os dados do Colab e as conversas das versões anteriores ficam separados.
+Use Ctrl+C no terminal para desligar o Streamlit. Sair encerra só a conversa.

@@ -1,0 +1,30 @@
+[theme]
+base = "light"
+primaryColor = "#08786A"
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#E9EFF3"
+textColor = "#132F40"
+font = "sans serif"
+borderColor = "#DBE3E8"
+
+[theme.sidebar]
+backgroundColor = "#112F40"
+secondaryBackgroundColor = "#1D4153"
+textColor = "#F4FAFC"
+primaryColor = "#63DFBF"
+borderColor = "#375565"
+
+[browser]
+gatherUsageStats = false
+
+[server]
+showEmailPrompt = false
+address = "127.0.0.1"
+port = 8560
+fileWatcherType = "none"
+
+[client]
+toolbarMode = "minimal"
+
+[global]
+developmentMode = false

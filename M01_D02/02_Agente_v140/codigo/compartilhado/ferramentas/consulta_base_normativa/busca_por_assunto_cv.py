@@ -18,7 +18,7 @@ from .leis_federais_cv import buscar_artigos_federais, pede_lei_federal
 from .leitura_pdfs_ct import normalizar, normalizar_ente
 from .selecao_de_trechos_cv import TOTAL_TRECHOS_SELECIONADOS, selecionar_trechos
 
-PASTA_PADRAO = Path(r"C:\Estudos\Acervo_Nacional\fragmentacao_markdown_v1")
+PASTA_PADRAO = Path(__file__).resolve().parents[3] / "dados" / "faiss_nacional"
 
 
 def vetorizar_pergunta(cliente, pergunta):
