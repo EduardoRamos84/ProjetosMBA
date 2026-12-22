@@ -1,64 +1,115 @@
-AGENTE PREVIDENCIÁRIO  |  M01.D02  |  EDUARDO ANDRADE RAMOS
-Instituto Infnet · Arquiteturas Multiagentes com LangGraph · 26E4_3
+AGENTE PREVIDENCIÁRIO | VERSÃO FINAL 140
+Eduardo Andrade Ramos | Instituto Infnet
+M01.D02 | Arquiteturas Multiagentes com LangGraph [26E4_3]
 
-VÍDEO DE DEMONSTRAÇÃO NO YOUTUBE
+Vídeo da demonstração
 https://youtu.be/jjs95pLkVfY
 
-PARA GRAVAR A DEMONSTRAÇÃO
+PARA AVALIAR SEM EXECUTAR O CÓDIGO
 
-Extraia a pasta completa e abra ABRIR_VIDEO.py. Use a aba que mostra
-MEMÓRIA ATIVA e o código da conversa. O endereço começa na porta 8520.
-Consulta local dispensa chaves. O roteiro está na seção do Windows abaixo.
+Abra 01_Relatorio_e_Anexos e comece por
+eduardo_ramos_ai-agents_langgraph-multiagent.pdf.
+As páginas 11 a 13 mostram os resultados. As páginas 14 e 15 apresentam
+as 29 rubricas. Consulte o Anexo A para os rastros do LangSmith, o B para
+a avaliação e o C para o roteiro de execução e os grafos.
 
-PARA AVALIAR
+Os registros da execução estão em 02_Agente_v140/codigo/evidencias.
+Extraia E3_Avaliacao_e_Monitoramento_v140.zip em outra pasta e abra
+Evidencias/LEIA_ME.md. Essa leitura dispensa credenciais e chamadas pagas.
 
-1. O relatório técnico está em documentacao. A análise comparativa e o E3
-   estão em evidencias. Abra o E3 para consultar os testes, registros do
-   LangSmith, dados de avaliação e resultados dos dois notebooks.
-2. Em principal e auxiliar há dois notebooks com o mesmo nome. O principal
-   apresenta a solução e o auxiliar reúne as validações. Mantenha as pastas
-   separadas e preserve a pasta v140 com as referências originais.
-3. Antes de executar os notebooks, leia os dois guias de documentacao e
-   use uma cópia pessoal completa. O README.md detalha os caminhos no Colab.
+1. PREPARAR O GOOGLE COLAB
 
-PARA EXPERIMENTAR NO WINDOWS
+Faça uma cópia completa de M01_D02 no seu próprio Google Drive, com
+permissão de escrita. Se baixar o ZIP do GitHub, extraia-o primeiro.
+A estrutura esperada no Meu Drive é ProjetosMBA/M01_D02/02_Agente_v140.
+Dentro dela, mantenha as pastas principal, auxiliar e codigo lado a lado.
 
-1. Baixe M01_D02_Streamlit.zip do Drive ou o ZIP do GitHub. Extraia tudo
-   para uma pasta curta e particular. Não abra o aplicativo dentro do ZIP.
-2. Com Python 3.12 de 64 bits instalado, abra INICIAR_STREAMLIT.bat.
-   Também é possível abrir iniciar.py com o Python. A primeira instalação
-   usa internet. Deixe a janela do terminal aberta.
-3. Abra o endereço mostrado no terminal se o navegador não abrir.
-   O padrão é http://127.0.0.1:8501. A porta pode mudar se estiver em uso.
-   Em Consulta local, experimente as perguntas abaixo na mesma conversa.
+Os dois notebooks se chamam M01_D02_Agente_Previdenciario_Final.ipynb.
+Abra o arquivo pela pasta indicada, usando "Abrir com" e "Google Colab".
+Use uma sessão separada para cada notebook e a mesma cópia do projeto.
+O diretório codigo/v140 contém a referência congelada usada na montagem.
 
-   Qual o regime previdenciário de Piracicaba/SP?
-   E a contribuição patronal em 2026?
-   E a dos servidores ativos?
+Na barra lateral do Colab, abra Secrets (ícone de chave). Para os modelos
+padrão, configure OPENAI_API_KEY e permita o acesso em cada notebook.
+Para consultas reais com SUPABASE, configure também SUPABASE_URL e
+SUPABASE_PUBLISHABLE_KEY de uma base própria já preparada. As credenciais,
+a base remota e as conversas pessoais do autor ficam fora da entrega.
+Não cole chaves nas células. As consultas externas podem gerar cobrança.
 
-   Abra Ver percurso e controles e confira o ente na consulta.
-   Clique em Salvar na memória de longo prazo e depois em Nova conversa.
-   Em Agente v140 · APIs, autorize novamente o uso dos serviços.
-   No primeiro turno da nova conversa, pergunte sem informar o município.
+2. NOTEBOOK PRINCIPAL | ATENDIMENTO
 
-   Qual é o CNPJ desse município?
+Abra o arquivo da pasta principal. Use o sumário para localizar cada seção.
+Execute somente as células indicadas, na ordem abaixo.
 
-   Confira a indicação Memória de longo prazo. A referência fica no SQLite
-   da sua conta local e pode ser excluída em Apagar memória salva. Cada
-   resposta cadastral é obtida em nova consulta. Para trocar o ente, tente
-   a pergunta abaixo.
+  1. Execute a primeira célula de código em "Inicialização comum do Agente
+     Previdenciário" (inicio19). Autorize a montagem do Drive e aguarde a
+     confirmação "Infraestrutura pronta". A instalação inicial pode demorar.
 
-   Qual a taxa de administração do DF no DRAA de 2026?
+  2. Vá à 40J, "Perguntas livres". Use o modo Persistente, perfil Técnico,
+     SUPABASE e REGISTRAR_LOCAL_40 ativado. Em NOME_CONVERSA_40, escolha
+     um nome novo, por exemplo perguntas_v140_40_1. Anote esse nome.
+     Mantenha o envio ao LangSmith desligado se não for utilizá-lo.
 
-4. Em Laboratório, execute a aprovação e o veto. Os dois cenários usam o
-   grafo do Bloco 40 com dados e respostas de modelo simulados.
-5. Para sair, pressione Ctrl+C no terminal.
+  3. Para abrir o atendimento real, marque AUTORIZAR_CONSULTAS_40 apenas
+     se concordar com os custos e execute a 40J. Com a opção desmarcada,
+     a mensagem "Atendimento desligado" é esperada. Para testar o fluxo
+     com um pedido de custeio, envie a primeira pergunta do arquivo
+     codigo/v140/documentacao/Perguntas_40J_v140.txt. Para reproduzir o lote,
+     envie as nove linhas uma única vez. Aguarde a fila ficar livre, conclua
+     as decisões pendentes e feche o painel.
 
-Os dois modos acima dispensam chaves. Agente v140 · APIs requer serviços
-configurados e pode gerar cobrança. Confira o caminho no Diagnóstico do
-.env e clique em Reler .env após corrigir o arquivo. Informe seu nome na
-barra lateral, pressione Enter e autorize o uso no painel principal.
-Nunca grave chaves em uma pasta compartilhada.
+  4. Execute 40K com v140 e o nome da conversa. Para leitura local, deixe
+     LER_LANGSMITH_40 desligado. Confira a rota na 40K.1, o consenso na
+     40K.1A, a fidelidade na 40K.1B, os prazos na 40K.1C e as delegações
+     na 40K.1D. Use a mesma conversa em todas as leituras.
 
-A interface Streamlit foi adicionada após o congelamento. O histórico de
-avaliação e as evidências da v140 estão preservados em separado.
+  5. Na 40L, marque ENCERRAR_40 e execute. Aguarde "Servidor encerrado".
+     Os registros persistentes ficam disponíveis para o auxiliar.
+
+  6. Para comparar os dois frameworks, execute 41A e depois 41B. Selecione
+     v140, o nome da conversa encerrada e um turno com extrato da base de
+     cálculo do ente. Tente o turno 1 se usou o lote na ordem proposta.
+
+3. NOTEBOOK AUXILIAR | VALIDAÇÃO
+
+Abra o arquivo da pasta auxiliar em outra sessão. O auxiliar lê a conversa
+salva pelo principal. Não é preciso enviar as perguntas novamente.
+
+  1. Execute a primeira célula de código, "Inicialização comum dos
+     laboratórios de validação" (aux-inicio). Aguarde "Preparo comum
+     disponível". Use a mesma pasta do Drive utilizada pelo principal.
+
+  2. Para conferir o atendimento, execute 40.6D, 40.6E, 40.6F e 40.6G,
+     nessa ordem. Selecione v140 onde houver o campo de versão e informe
+     o nome exato da 40J em cada campo de conversa. Os painéis mostram
+     consenso, fidelidade, prazos e delegações, respectivamente.
+
+  3. Execute 41.1 para comparar quatro cenários simulados. Essa célula
+     também funciona após a inicialização sem uma conversa anterior.
+     A confirmação esperada é "Quatro cenários coincidiram".
+
+  4. Na 41.2, use a mesma versão, conversa e turno da 41B. A célula relê
+     o registro local. Se aparecer "Sem extrato inequívoco", confira se
+     o turno contém o extrato necessário. Uma consulta apenas sobre o
+     regime não fornece esse dado. O ZIP E3 não restaura o banco pessoal.
+
+A 40.7 só é necessária se abrir o servidor de laboratório na 40.4.
+Nesse caso, marque ENCERRAR_LAB40 e execute a 40.7 ao terminar.
+
+CONFERÊNCIA LOCAL OPCIONAL
+
+Na pasta 02_Agente_v140/codigo, antes de executar os notebooks, use
+Python 3.12 e o comando abaixo para conferir a integridade sem chaves.
+
+python -B conferir_projeto.py
+
+Para a demonstração simulada, use Linux ou WSL e um ambiente virtual.
+A instalação requer internet. A demonstração utiliza modelos simulados.
+
+python -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requisitos_locais.txt
+python -B demonstrar_sem_chaves.py
+
+Os guias em PDF preservam referências históricas. Para esta distribuição,
+use os caminhos indicados neste LEIA_ME e a versão v140.
