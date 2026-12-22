@@ -10,12 +10,13 @@ AGENTE = ROOT.parent
 EVIDENCIAS = ROOT / "evidencias"
 ORIGINAIS = "evidencias/originais_memoria_v140.zip"
 REVISADOS = {
-    "v140/contexto_35.py", "v140/componentes/decisoes.py",
+    "v140/componentes/conferencia.py", "v140/contexto_35.py", "v140/componentes/decisoes.py",
     "v140/M01_D02_Agente_Previdenciario_v0_140.ipynb",
     "v140/validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb",
 }
 ATIVOS = REVISADOS | {
     "compartilhado/ferramentas/identificacao_municipio/identificar_municipio.py",
+    "v140/custeio_conversa.py", "v140/validacao/verificar_custeio_conversa.py",
     "v140/validacao/verificar_memoria_ente.py",
     "conferir_projeto.py", "requisitos_locais.txt", ORIGINAIS,
 }
@@ -57,7 +58,7 @@ def conferir_memoria():
           len(REVISADOS), "originais no ZIP da revisão. Total de", len(vistos), "conferidos.")
 
 
-def conferir():
+def conferir(em_uso=False):
     conferir_memoria()
     for pasta,ref in [('principal','v140'),('auxiliar','v140/validacao')]:
         nome='M01_D02_Agente_Previdenciario_Final.ipynb'
@@ -68,7 +69,12 @@ def conferir():
         if ids(copia)!=ids(original):
             raise ValueError('Células ausentes ou fora de ordem em '+pasta)
         if any(c.get('outputs') or c.get('execution_count') is not None for c in copia):
-            raise ValueError('Esta cópia já foi executada ou alterada em '+pasta)
+            if not em_uso:
+                raise ValueError('Esta cópia já foi executada ou alterada em '+pasta)
+            executadas = sum(bool(c.get('outputs')) or c.get('execution_count') is not None for c in copia)
+            print(pasta, '·', len(copia), 'células na ordem original. Há', executadas,
+                  'células com saídas ou contadores. A cópia em uso não foi certificada como limpa.')
+            continue
         print(pasta,'·',len(copia),'células na ordem original, sem saídas de sessão.')
     print('CADPREV ·',preparar(verificar=True),'recortes conferidos.')
     with ZipFile(EVIDENCIAS/'E3_Avaliacao_e_Monitoramento_v140.zip') as z:
@@ -81,4 +87,8 @@ def conferir():
 
 
 if __name__=='__main__':
-    conferir()
+    from argparse import ArgumentParser
+    parser = ArgumentParser()
+    parser.add_argument("--em-uso", action="store_true",
+                        help="Relatar saídas das cópias de atendimento sem apagar o histórico.")
+    conferir(em_uso=parser.parse_args().em_uso)

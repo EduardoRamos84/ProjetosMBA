@@ -129,12 +129,25 @@ def preparar_consulta_48(state, config):
         dados = {"entrada_48": pergunta.id, "pedido_48": None, "retornos_48": {},
                  "entregas_48": [], "revisores_48": [], "repasse_48": "", "selecionada_48": "", "evento_48": {}}
     pedido = dados["pedido_48"]
+    custeio = globals().get("BLOCO_ORIGEM") == 40
+    if custeio:
+        from v140.custeio_conversa import solicitar, extrato
+        # Também protege a retomada de um planejamento interrompido antes da leitura.
+        if (pedido and not pedido.tool_calls and not dados["retornos_48"]
+                and not dados["entregas_48"] and not dados["revisores_48"]
+                and (state.get("resultado_19") or {}).get("task_id") != pergunta.id):
+            leitura = solicitar(state, pedido)
+            if leitura:
+                dados.update(pedido_48=leitura, selecionada_48="")
+                return dados
     if pedido is None or (pedido.tool_calls and len(dados["retornos_48"]) == len(pedido.tool_calls)):
         # No Bloco 19, retome a pesquisa documental já indicada antes da consulta cadastral.
         retomar = pedido.response_metadata.get("retomar_pesquisa_19") if pedido else None
         from v140.autonomia_35 import planejar
-        novo=None
-        if not retomar and not pedido:
+        novo = None
+        if custeio and not retomar:
+            novo = extrato(state) if pedido else solicitar(state)
+        if novo is None and not retomar and not pedido:
             if globals().get("BLOCO_ORIGEM") in (38,40):
                 from v140.evidencias_134 import primeiro_cadastro
                 novo=primeiro_cadastro(state)
@@ -160,6 +173,8 @@ def preparar_consulta_48(state, config):
             novo = AIMessage.model_validate(retomar) if retomar else estudo_do_turno_48(escopo, config)
             if not novo.tool_calls and not retomar:
                 novo=planejar(state,novo)
+        if custeio and not pedido and not novo.tool_calls:
+            novo = solicitar(state, novo) or novo
         if pedido and not retomar:
             from v140.watchdog_38 import contingencia
             novo=contingencia(state,pedido,dados["retornos_48"],novo)

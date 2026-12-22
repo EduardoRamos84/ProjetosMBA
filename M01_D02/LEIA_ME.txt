@@ -92,6 +92,13 @@ e a UF delimitam a nova consulta ao IBGE e ao SICONFI. Se faltarem dados
 para distinguir os entes, informe o nome e a UF. Se a fonte falhar, a
 consulta pode terminar com uma limitação. O histórico anterior é mantido.
 
+Na continuidade do custeio, a 40J pode recuperar o ente da conversa e
+consultar o DRAA pelo exercício e pelo grupo do pedido. Os percentuais
+são da leitura atual. O quadro distingue os dados declarados da vigência
+jurídica. A 40.6B do auxiliar mostra as leituras vinculadas ao quadro e
+indica se houve reconstrução após recusa de uma referência. Para comparar
+com uma execução anterior, use um nome novo e mantenha a conversa original.
+
 3. NOTEBOOK AUXILIAR | VALIDAÇÃO
 
 Abra o arquivo da pasta auxiliar em outra sessão. O auxiliar lê a conversa
@@ -131,6 +138,10 @@ Python 3.12 e o comando abaixo para conferir a integridade sem chaves.
 
 python -B conferir_projeto.py
 
+Se já houver saídas do Colab nas cópias das pastas principal ou auxiliar,
+use python -B conferir_projeto.py --em-uso. O comando relata essas saídas
+e mantém as verificações do código interno, dos originais, do E3 e dos CSVs.
+
 Para a demonstração simulada, use Linux ou WSL e um ambiente virtual.
 A instalação requer internet. A demonstração utiliza modelos simulados.
 
@@ -142,12 +153,16 @@ python -B demonstrar_sem_chaves.py
 Para verificar a retomada, use o mesmo ambiente virtual e execute
 python -B validar_suite.py memoria_ente
 
+Para incluir os casos de continuidade do custeio e das referências, use
+python -B validar_suite.py memoria_ente custeio_conversa
+O registro da revisão está em v140/logs/P110_custeio_v140_R2.md.
+
 Essa validação usa dados simulados e dispensa conversas pessoais. A
 conferência de integridade verifica os arquivos em uso contra o manifesto
 evidencias/memoria_v140.sha256. Do conjunto original de 300 arquivos,
-296 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
+295 seguem em uso sem mudanças. O arquivo evidencias/originais_memoria_v140.zip
 preserva os originais de contexto_35.py, componentes/decisoes.py,
-M01_D02_Agente_Previdenciario_v0_140.ipynb e
+componentes/conferencia.py, M01_D02_Agente_Previdenciario_v0_140.ipynb e
 validacao/M01_D02_Validacao_Etica_e_Seguranca_v0_140.ipynb.
 O manifesto de congelamento e as evidências do E3 permanecem inalterados.
 

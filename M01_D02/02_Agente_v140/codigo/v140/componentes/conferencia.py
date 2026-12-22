@@ -463,6 +463,17 @@ def ajustar_proposta_95(candidata, mensagens):
 def conferir_resposta_21(state):
     a = auditoria_do_turno_21(state)
     candidata = state["candidata_21"]
+    if globals().get("BLOCO_ORIGEM") == 40:
+        from v140.custeio_conversa import recuperar
+        recusa = candidata.response_metadata.get("referencia_recusada")
+        if recusa:
+            a["referencia_recusada_40"] = recusa
+        candidata = recuperar(state, candidata) or candidata
+        if candidata.response_metadata.get("custeio_40"):
+            a["custeio_40"] = {
+                "origem": candidata.response_metadata["custeio_40"],
+                "leituras": candidata.response_metadata.get("extrato_131", []),
+            }
     candidata, ajustes = ajustar_proposta_95(candidata, state["messages"])
     if "conferir_26" in extensoes_95:
         candidata, controles = extensoes_95["conferir_26"](candidata, state["messages"])
