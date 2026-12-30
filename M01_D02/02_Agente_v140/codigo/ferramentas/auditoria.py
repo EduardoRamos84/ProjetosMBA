@@ -28,7 +28,7 @@ PADROES={'MOSTRAR_TEXTOS_40':False,'EXPORTAR_EVIDENCIAS_40':False,
 @lru_cache(maxsize=1)
 def ler_celulas():
     conteudo=(RAIZ/'v140/M01_D02_Agente_Previdenciario_v0_140.ipynb').read_bytes()
-    if hashlib.sha256(conteudo).hexdigest()!='1953300789e803f6015e1a71cc4add84aac15df816711ea153944a286cad3b8a':
+    if hashlib.sha256(conteudo).hexdigest()!='ecf405dd8f3d7a7a71b20fb085cac1cd27e181ff710b180a0e85b83842ea1dab':
         raise ValueError('O notebook distribuído foi modificado. Restaure a cópia do ZIP.')
     n=json.loads(conteudo)
     saida={}

@@ -103,6 +103,32 @@ Execute somente as células indicadas, na ordem abaixo.
      v140, o nome da conversa encerrada e um turno com extrato da base de
      cálculo do ente. Tente o turno 1 se usou o lote na ordem proposta.
 
+LOCALIZAR OS TRÊS TXT DE UMA CONVERSA
+
+Depois de atualizar os arquivos, encerre o servidor pela 40L com a fila
+livre, reinicie a sessão, reabra o principal atualizado e execute a primeira
+célula. O controle SALVAR_LOG_TXT começa ligado. Se você o desligou, marque-o
+e execute novamente a célula de configuração dos logs antes da 40J.
+
+Escolha um nome neutro, por exemplo teste_01, sem dados pessoais. Em
+02_Agente_v140/codigo/v140/logs/ procure estes arquivos pelo nome escolhido.
+
+  teste_01_respostas.txt       A cada resposta entregue na 40J, com as
+                               fontes e limitações disponíveis.
+  teste_01_40J_execucao.txt    Ao encerrar a célula de atendimento.
+  teste_01_40K_auditoria.txt   Ao executar a 40K para essa conversa da v140.
+
+A 40K usa a conversa selecionada na própria leitura e respeita as opções de
+exibição. Confira o nome antes de executar. O arquivo acompanha a saída
+textual e não inclui gráficos. Uma nova execução acrescenta uma seção.
+Se uma célula for interrompida, confira o aviso e o TXT original por célula.
+
+A opção de TXT é independente da gravação local dos JSON e do LangSmith.
+Mantenha REGISTRAR_LOCAL_40 ligado para os rastros locais. Os TXT de execução
+e de respostas podem conter perguntas e fontes mesmo sem envio ao LangSmith.
+Mantenha-os em pasta privada. A revisão e os testes estão descritos em
+02_Agente_v140/codigo/v140/logs/P110_logs_conversa_v140.md.
+
 RETOMAR UMA CONVERSA NA 40J
 
 Ao atualizar uma cópia em uso, aguarde a fila terminar, encerre o servidor

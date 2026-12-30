@@ -23,6 +23,12 @@ Siga o [LEIA_ME](LEIA_ME.txt) antes de executar. Os dois notebooks têm o mesmo 
 
 Para conferir os resultados sem credenciais, baixe o [registro de avaliação e monitoramento](02_Agente_v140/codigo/evidencias/E3_Avaliacao_e_Monitoramento_v140.zip).
 
+## TXT por conversa no Colab
+
+Com `SALVAR_LOG_TXT` ligado, procure o nome da conversa em `02_Agente_v140/codigo/v140/logs/`. A 40J registra cada resposta entregue em `_respostas.txt` e a execução em `_40J_execucao.txt` ao fechar a célula. A 40K registra a leitura em `_40K_auditoria.txt`. O nome antes do sufixo identifica a conversa. Ao retomá-la, cada execução acrescenta uma seção.
+
+Os TXT por célula e os JSON continuam disponíveis. Mantenha os registros pessoais fora da distribuição. A [conferência P110 dos TXT](02_Agente_v140/codigo/v140/logs/P110_logs_conversa_v140.md) apresenta os testes, os limites e os comandos de verificação.
+
 ## Streamlit e Colab
 
 O [guia do Streamlit](02_Agente_v140/codigo/LEIA_ME_STREAMLIT.txt) explica como iniciar no computador. Para comparar com a 40J do Colab, use **Agente v140 · APIs**. A consulta local cobre dados cadastrais. O laboratório utiliza simulações. Cada ambiente mantém as próprias conversas.

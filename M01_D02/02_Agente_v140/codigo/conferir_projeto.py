@@ -38,6 +38,7 @@ PORTABILIDADE = "evidencias/originais_portabilidade.zip"
 COOPERACAO = "v140/componentes/cooperacao.py"
 REVISADOS.add(COOPERACAO)
 ATIVOS.update({
+    "v140/logs_conversa.py", "v140/validacao/verificar_logs_conversa.py",
     "v140/conferencia_conversa.py",
     "v140/validacao/verificar_conferencia_conversa.py",
     "v140/componentes/cooperacao.py",
